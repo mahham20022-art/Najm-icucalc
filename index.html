@@ -96,9 +96,9 @@
       "applicationSubCategory": "MedicalCalculator",
       "operatingSystem": "Any (PWA, iOS, Android, Windows, macOS, Linux)",
       "browserRequirements": "Modern browser with JavaScript",
-      "softwareVersion": "1.6.2",
+      "softwareVersion": "1.7.5",
       "datePublished": "2026-07-25",
-      "dateModified": "2026-11-26",
+      "dateModified": "2026-12-04",
       "inLanguage": "en",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -886,6 +886,16 @@
   }
   .aware-close:hover { color: var(--text); }
 
+  /* Recently used modules: a shortcut row on phones, where the tab strip scrolls */
+  .recent-row { max-width:1200px; margin:10px auto 6px; padding:0 12px; display:flex; align-items:center; gap:6px; overflow-x:auto; scrollbar-width:none; }
+  .recent-row[hidden] { display:none; }
+  .recent-row::-webkit-scrollbar { display:none; }
+  .recent-row .rl { font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--text-3, var(--text-2)); flex-shrink:0; margin-right:2px; }
+  .recent-row button { appearance:none; display:inline-flex; align-items:center; gap:5px; flex-shrink:0; padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--text-2); font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+  .recent-row button:hover { color:var(--text); border-color:var(--brand); }
+  .recent-row svg { width:13px; height:13px; }
+  @media (min-width: 900px) { .recent-row { display:none; } }
+
   /* -------- Tabs -------- */
   .tabs {
     background: rgba(6,13,25,.4);
@@ -1557,6 +1567,9 @@
   .pub-p small{font-family:var(--f-sans);font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
   .pub-p b{font-family:var(--f-sans);font-size:14px;font-weight:700;margin-top:3px}
 </style>
+<script>/* Daily open/return count (GoatCounter events, no cookies): icucalc/open/<app|browser>, icucalc/return/<app|browser> once per device per day */
+(function(){try{var app=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches,m=app?"app":"browser",d=new Date().toDateString(),last=localStorage.getItem("icucalc_openday")||localStorage.getItem("icucalc_splash_day");if(localStorage.getItem("icucalc_openday")===d)return;localStorage.setItem("icucalc_openday",d);var e=["icucalc/open/"+m];if(last&&last!==d)e.push("icucalc/return/"+m);var n=0;(function send(){if(window.goatcounter&&typeof window.goatcounter.count==="function")e.forEach(function(p){window.goatcounter.count({path:p,event:true})});else if(n++<60)setTimeout(send,500);})();}catch(_){}})();
+</script>
 </head>
 <body>
 
@@ -1694,7 +1707,7 @@
       <h3 id="onbTrustTitle">Before you use it</h3>
       <p><b>For</b> ICU/CCU doctors, pharmacists and nurses who already know these drugs and scores. It does the arithmetic; the clinical decision stays with you.</p>
       <p><b>Not prospectively validated.</b> Decision support only. Check every result against your protocol and the drug label.</p>
-      <p>Version 1.6.2 · last reviewed 26 November 2026 · what you enter stays in this browser.</p>
+      <p>Version 1.7.5 · last reviewed 1 December 2026 · what you enter stays in this browser.</p>
       <button class="onb-link" type="button" id="onbEvidence">Evidence, limits and data handling</button>
     </div>
 
@@ -1847,6 +1860,7 @@
   </div>
 
   <main>
+    <div class="recent-row" id="recentRow" hidden aria-label="Recently used"></div>
 
     <!-- INFUSIONS -->
     <section class="module active" id="m-infusions">
@@ -3100,11 +3114,11 @@
             <li>Not a regulated medical device.</li>
           </ul></dd>
           <dt>Version</dt>
-          <dd>1.6.2 · last reviewed 26 November 2026.</dd>
+          <dd>1.7.5 · last reviewed 1 December 2026.</dd>
           <dt>Report a suspected error</dt>
           <dd>Say what you entered, what the app showed and what you expected, with a source if you have one. Leave out patient identifiers.</dd>
         </dl>
-        <a class="contact-mail" href="mailto:contact@thetract.org?subject=ICUCalc%20error%20report%20v1.7.4&amp;body=Calculator%20or%20tab%3A%0AValues%20entered%3A%0AResult%20shown%3A%0AWhat%20you%20expected%2C%20and%20the%20source%3A%0ADevice%20and%20browser%3A%0A%0A%28Please%20leave%20out%20patient%20identifiers.%29">
+        <a class="contact-mail" href="mailto:contact@thetract.org?subject=ICUCalc%20error%20report%20v1.7.5&amp;body=Calculator%20or%20tab%3A%0AValues%20entered%3A%0AResult%20shown%3A%0AWhat%20you%20expected%2C%20and%20the%20source%3A%0ADevice%20and%20browser%3A%0A%0A%28Please%20leave%20out%20patient%20identifiers.%29">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <span>Report an error · contact@thetract.org</span>
         </a>
@@ -3140,7 +3154,7 @@
         <div class="row"><span class="k">Learn more</span><span class="v"><a href="https://www.medmastery.com/?utm_source=litfl-appstore&amp;utm_medium=builder&amp;utm_campaign=najm-icucalc" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">Medmastery</a>, the clinical courses behind LITFL</span></div>
         <div class="row"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/dr-mohamed-najm-aldeen-aa6452135" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">linkedin.com/in/dr-mohamed-najm-aldeen</a></span></div>
         <div class="row"><span class="k">GitHub</span><span class="v"><a href="https://github.com/mahham20022-art" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">@mahham20022-art</a></span></div>
-        <div class="row"><span class="k">Version</span><span class="v">1.7.4</span></div>
+        <div class="row"><span class="k">Version</span><span class="v">1.7.5</span></div>
         <div class="row"><span class="k">Last reviewed</span><span class="v">1 Dec 2026</span></div>
       </div>
 
@@ -3198,6 +3212,10 @@
       <div class="card"><section class="tract-family" aria-label="More from The Tract" style="margin:28px auto 10px;max-width:760px;padding:0 16px;text-align:center;color:inherit"><p style="margin:0 0 14px;font:700 11px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.72">More from The Tract · free</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:14px 8px"><a href="https://learneeg.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://learneeg.thetract.org/icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Montage</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Learn to read EEG</span></a><a href="https://compass.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://compass.thetract.org/icons/Icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Seizure Compass</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Seizure or mimic?</span></a><a href="https://neuromaze.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://neuromaze.thetract.org/logo-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">NeuroMaze</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Neuroanatomy game</span></a><a href="https://med100.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://med100.thetract.org/icons/Icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Med100</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">100 days of medicine</span></a><a href="https://thermind.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://thermind.thetract.org/icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">THERMIND</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Fever after brain injury</span></a></div></section></div>
       <div class="card changelog" id="changelog">
         <h3>Changelog</h3>
+        <h4>1.7.5 <span>· 4 December 2026</span></h4>
+        <ul>
+          <li>On phones, a Recent row above the content brings back the last three modules you used in one tap. Stored only in this browser.</li>
+        </ul>
         <h4>1.7.4 <span>· 1 December 2026</span></h4>
         <ul>
           <li>Antibiotics: eight drugs that had only CRRT doses now have standard and renal dosing — cefazolin, ceftazidime, tobramycin, polymyxin B, clindamycin, TMP-SMX, ganciclovir, tedizolid (labels/SmPC, 2019 polymyxin consensus, Hartford nomogram).</li>
@@ -3553,7 +3571,7 @@
 
   <footer>
     <div class="fine"><strong>Reference aid — not a medical device.</strong> Always verify against institutional protocols and drug labels.</div>
-    <div style="margin-top:8px">© <span id="year"></span> Najm ICUCalc v1.7.4 · last reviewed 26 Nov 2026 · Designed by Dr. Mohamed Najm · <a href="https://apps.litfl.com/najm-icucalc" target="_blank" rel="noopener" data-rev="footer" style="color:var(--brand-3)">★ Write a review</a></div>
+    <div style="margin-top:8px">© <span id="year"></span> Najm ICUCalc v1.7.5 · last reviewed 1 Dec 2026 · Designed by Dr. Mohamed Najm · <a href="https://apps.litfl.com/najm-icucalc" target="_blank" rel="noopener" data-rev="footer" style="color:var(--brand-3)">★ Write a review</a></div>
   </footer>
 </div>
 
@@ -3955,6 +3973,7 @@ function bindTabs() {
     if (!$("#m-" + name)) name = "infusions";
     state.tab = name;
     saveState();
+    renderRecent(name);
     $$("#tabs .tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
     $$(".module").forEach(m => m.classList.toggle("active", m.id === "m-" + name));
     if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
@@ -3976,6 +3995,32 @@ function bindTabs() {
     }
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { window.scrollTo(0, 0); }
   }
+  // Recently used modules (last 4, newest first; About excluded), shown as shortcuts above the content on phones
+  function renderRecent(name) {
+    const row = $("#recentRow"); if (!row) return;
+    let r = [];
+    try { r = JSON.parse(localStorage.getItem("icucalc_recent") || "[]"); } catch (_) {}
+    if (!Array.isArray(r)) r = [];
+    if (name !== "about") { r = [name].concat(r.filter(x => x !== name)).slice(0, 4); try { localStorage.setItem("icucalc_recent", JSON.stringify(r)); } catch (_) {} }
+    const show = r.filter(x => x !== name && container.querySelector(`.tab[data-tab="${x}"]`)).slice(0, 3);
+    row.innerHTML = "";
+    if (!show.length) { row.hidden = true; return; }
+    const lab = document.createElement("span"); lab.className = "rl"; lab.textContent = "Recent"; row.appendChild(lab);
+    show.forEach(x => {
+      const t = container.querySelector(`.tab[data-tab="${x}"]`);
+      const b = document.createElement("button"); b.type = "button"; b.dataset.go = x;
+      const svg = t.querySelector("svg"); if (svg) b.appendChild(svg.cloneNode(true));
+      b.appendChild(document.createTextNode(t.textContent.trim()));
+      row.appendChild(b);
+    });
+    row.hidden = false;
+  }
+  $("#recentRow") && $("#recentRow").addEventListener("click", e => {
+    const b = e.target.closest("button[data-go]"); if (!b) return;
+    const x = b.dataset.go;
+    activate(x);
+    try { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: "icucalc/recent/" + x, event: true }); window.goatcounter.count({ path: "icucalc/tab/" + x, title: "ICUCalc tab: " + x, event: true }); } } catch (_) {}
+  });
   container.addEventListener("click", e => {
     const btn = e.target.closest(".tab");
     if (btn && container.contains(btn)) {
