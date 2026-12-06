@@ -33,6 +33,7 @@ h1{margin:0 0 10px;font-size:clamp(28px,6vw,40px);line-height:1.12;letter-spacin
 .lead{color:#b8c6dc}.box{background:#0a1424;border:1px solid #1a2942;border-radius:16px;padding:14px 16px;margin:18px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 10px;border-bottom:1px solid #1a2942;text-align:left;vertical-align:top}th{color:#7f92ae;font-weight:600}
 td.n{white-space:nowrap;font-weight:700}.src{color:#b8c6dc;font-size:14.5px}.note{color:#7f92ae;font-size:14px}
+.refs{padding-left:20px;color:#b8c6dc;font-size:14.5px}.refs li{margin:0 0 6px}
 .list a{display:block;padding:9px 0;border-bottom:1px solid #1a2942;text-decoration:none}.list small{display:block;color:#7f92ae}
 .go{display:inline-block;margin:6px 0 4px;background:#22d3ee;color:#001018;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:12px}
 footer{padding-top:24px;padding-bottom:40px;color:#7f92ae;font-size:13.5px;border-top:1px solid #1a2942;margin-top:36px}`;
@@ -50,6 +51,8 @@ const ldPage = (name, desc, path, about) => ({ '@context': 'https://schema.org',
   about: { '@type': 'Thing', name: about }, audience: { '@type': 'MedicalAudience', audienceType: 'Clinician' },
   publisher: { '@type': 'Organization', name: 'The Tract', url: 'https://thetract.org/' }, isPartOf: { '@type': 'WebApplication', name: 'Najm ICUCalc', url: `${BASE}/` } });
 const urls = [];
+const R = JSON.parse(readFileSync('tools/abx_refs.json', 'utf8'));
+const refList = (keys) => `<ol class="refs">${keys.map((k) => { const [t, u] = R.refs[k]; return `<li>${E(t)}${u && !u.includes('doi.org') ? ` <a href="${E(u)}" rel="noopener">${u.includes('dailymed') ? 'DailyMed' : u.includes('medicines.org.uk') ? 'EMC' : E(u.split('/')[2].replace('www.', ''))}</a>` : ''}${u && u.includes('doi.org') ? ` <a href="${E(u)}" rel="noopener">doi</a>` : ''}</li>`; }).join('')}</ol>`;
 
 // ---------- antibiotics ----------
 const band = (lo, hi) => hi >= 1e9 ? `≥ ${lo}` : lo === 0 ? `< ${hi}` : `${lo}–${hi - 1}`;
@@ -80,7 +83,7 @@ for (const x of ABX) {
 ${crrt}
 <p><a class="go" href="/#antibiotics">Dose it for your patient in ICUCalc</a></p>
 <p class="note">The app works out the CrCl from age, weight, sex and creatinine and shows the dose for that band. Printable version of every drug: <a href="/abx-card.pdf">ICU Antibiotic Dosing Card (PDF)</a>.</p>
-<h2>Sources</h2><p class="src">${E(abxSrc)}</p>${cr ? `<p class="src">CRRT: ${E(crrtSrc)}</p>` : ''}
+<h2>Sources</h2>${refList(R.drugs[x.id] || [])}${cr ? `<p class="src">On CRRT: ${E(crrtSrc)}</p>` : ''}<p class="note">All sources for the antibiotics section: ${E(abxSrc)}</p>
 <p class="note"><a href="/antibiotics/">All ${ABX.length} antibiotics</a></p>`;
   mkdirSync(`antibiotics/${slug}`, { recursive: true });
   writeFileSync(`antibiotics/${slug}/index.html`, head(title, desc, `antibiotics/${slug}/`, ldPage(`${name} dosing`, desc, `antibiotics/${slug}/`, name), 'antibiotics', '#antibiotics') + body + foot);

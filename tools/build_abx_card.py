@@ -5,7 +5,7 @@ Body text is kept at 10 px (7.5 pt) or larger; rows never split across pages; he
 import re, json, subprocess, html, sys, pathlib, asyncio
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "the-tract/assets/fonts")
-TITLE, VERSION, REVIEWED, APPV = "ICU Antibiotic Dosing Card", "1.2", "1 December 2026", "1.7.4"
+TITLE, VERSION, REVIEWED, APPV = "ICU Antibiotic Dosing Card", "1.3", "1 December 2026", "1.7.9"
 
 s = (ROOT / "index.html").read_text(encoding="utf-8")
 a, b = s.index("const ABX = ["), s.index("const ABX_CLASSES")
@@ -13,6 +13,17 @@ c = s.index("const CRRT_ABX = {"); d = s.index("\n};", c) + 3
 js = s[a:b].replace("const ABX", "globalThis.ABX") + s[c:d].replace("const CRRT_ABX", "globalThis.CRRT_ABX") + \
      "\nprocess.stdout.write(JSON.stringify({ABX, CRRT_ABX}));"
 data = json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+
+REFS = json.loads((ROOT / "tools/abx_refs.json").read_text(encoding="utf-8"))
+REFS["refs"]["hapvap"] = ["Kalil AC et al. Management of adults with hospital-acquired and ventilator-associated pneumonia: IDSA/ATS clinical practice guidelines. Clin Infect Dis 2016;63:e61–e111. doi:10.1093/cid/ciw353", "https://doi.org/10.1093/cid/ciw353"]
+NUM = {}
+def num(keys):
+    out = []
+    for k in keys:
+        if k not in NUM: NUM[k] = len(NUM) + 1
+        out.append(NUM[k])
+    return out
+def sup(keys): return f'<span class="rf">{",".join(map(str, num(keys)))}</span>' if keys else ""
 
 def raw(t): return t.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&").replace("<b>", "").replace("</b>", "")
 def E(t): return html.escape(raw(t), quote=False)
@@ -29,7 +40,7 @@ def row(x):
     else:
         ren = "".join(f'<div class="b"><span class="k">{band(lo, hi)}</span><span>{E(t)}</span></div>' for lo, hi, t in bands)
     note = f'<div class="note">{E(x["notes"])}</div>' if x.get("notes") else ""
-    return (f'<tr><td class="drug"><b>{E(x["name"])}</b><small>{E(x["cls"])}</small></td>'
+    return (f'<tr><td class="drug"><b>{E(x["name"])}{sup(REFS["drugs"].get(x["id"], []))}</b><small>{E(x["cls"])}</small></td>'
             f'<td class="std">{E(x["std"])}<div class="ind">{E(x.get("ind", ""))}</div>{note}</td><td class="ren">{ren}</td></tr>')
 
 FUNG = ("Antifungal", "Antiviral")
@@ -82,13 +93,13 @@ body = f'''
 <li><b>Vancomycin:</b> AUC₂₄ 400–600 mg·h/L (ASHP/IDSA 2020); trough-only monitoring is no longer recommended.</li>
 <li><b>Aminoglycosides:</b> extended interval, undetectable trough; local nomogram or pharmacy levels.</li>
 <li><b>Teicoplanin, voriconazole:</b> targets in their rows.</li></ul></div></div>
-<h2>On CRRT (CVVHDF, effluent 25–30 mL/kg/h)</h2>
+<h2>On CRRT (CVVHDF, effluent 25–30 mL/kg/h){sup(REFS["crrt"])}</h2>
 <table class="t crrt"><thead><tr><th style="width:20%">Drug</th><th style="width:46%">Dose on CRRT</th><th>Note</th></tr></thead><tbody>{crrt}</tbody></table>
 <div class="boxes"><div class="box"><h3>Mode and dose</h3><ul>
 <li><b>CVVH:</b> same doses as CVVHDF. <b>CVVHD:</b> vancomycin and teicoplanin cleared ~10% less.</li>
 <li><b>High effluent (35–45 mL/kg/h):</b> 25–40% more clearance: shorten the interval or raise the dose; levels strongly advised.</li>
 <li><b>SCUF</b> removes fluid, not drug: dose by the patient's CrCl.</li></ul></div>
-<div class="box"><h3>Sources</h3><p>Sanford Guide 2024 · product labels (FDA; EMA SmPC incl. Targocid, Fomicyt) · IDSA/ATS HAP/VAP 2016 · IDSA AMR guidance 2024 · Rybak, ASHP/IDSA vancomycin 2020 · Tsuji, polymyxin consensus, Pharmacotherapy 2019 · Nation, Clin Infect Dis 2017 · Heintz, Pharmacotherapy 2009 · Jamal, Crit Care 2015 · Roberts, Lancet Infect Dis 2014 · Jarvis, AMBITION, NEJM 2022 · KDIGO AKI 2012.</p></div></div>
+<div class="box"><h3>References</h3><p>The small numbers after each drug and heading point to the numbered references on the last page: the product label or guideline each dose comes from. General: HAP/VAP {sup(["hapvap"])} · resistant Gram-negatives {sup(["idsa_amr"])}.</p></div></div>
 {LEGEND}'''
 
 CSS = f'''@font-face{{font-family:SS;src:url("file://{FONTS}/SourceSans3-VF.woff2");font-weight:200 900}}
@@ -105,7 +116,9 @@ h2{{font-family:BM,serif;font-weight:600;font-size:17px;margin:12px 0 5px;break-
 .crrt .grp td{{background:#e6efed!important;font-weight:700;font-size:9.4px;letter-spacing:.05em;color:#17554F}}.nt{{color:#44525E;font-size:9.4px}}
 .xref{{font-size:9.6px;color:#44525E;margin:6px 0 0}}
 .boxes{{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;break-inside:avoid}}.box{{border:1px solid #c9d3d0;border-left:3px solid #1F6F68;border-radius:4px;padding:6px 9px;font-size:10px;line-height:1.4;break-inside:avoid}}
-.box h3{{margin:0 0 3px;font-size:8.8px;letter-spacing:.14em;text-transform:uppercase;color:#1F6F68}}.box ul{{margin:0;padding-left:13px}}.box p{{margin:0}}.legend{{margin-top:8px}}'''
+.box h3{{margin:0 0 3px;font-size:8.8px;letter-spacing:.14em;text-transform:uppercase;color:#1F6F68}}.box ul{{margin:0;padding-left:13px}}.box p{{margin:0}}.legend{{margin-top:8px}}
+.rf{{font-size:7.4px;vertical-align:super;line-height:0;color:#1F6F68;font-weight:700;margin-left:2px;letter-spacing:0}}h2 .rf{{font-family:SS,sans-serif;font-size:8.5px}}
+.refs{{margin:4px 0 0;padding-left:20px;font-size:9.8px;line-height:1.42;columns:2;column-gap:16px}}.refs li{{margin:0 0 4px;break-inside:avoid}}.refs .u{{color:#1F6F68;font-weight:700;text-decoration:none}}'''
 
 LOGO = '<svg viewBox="0 0 100 100" width="16" height="16" style="vertical-align:-3px;margin-right:6px"><rect width="100" height="100" rx="14" fill="#14212E"/><path d="M18 27H82M44 27V64a14 14 0 0 0 14 14H70" stroke="#F5F6F3" stroke-width="8" fill="none"/><circle cx="75" cy="78" r="6" fill="#B66C4E"/></svg>'
 HDR = (f'<div style="width:100%;margin:0 11mm;padding-bottom:4px;border-bottom:1.5px solid #14212E;display:flex;justify-content:space-between;'
@@ -115,6 +128,15 @@ FTR = ('<div style="width:100%;margin:0 11mm;padding-top:4px;border-top:.8px sol
        'Adult doses. A reference, not an order set: check the product label, your hospital protocol and antibiogram, and involve your pharmacist. '
        'Live version with sources: icucalc.thetract.org · © The Tract · thetract.org</div>')
 
+def short(u):
+    if "dailymed" in u: return "DailyMed"
+    if "medicines.org.uk" in u: return "EMC"
+    return html.escape(u.split("//")[1].split("/")[0].replace("www.", ""))
+def refs_html():
+    items = sorted(NUM.items(), key=lambda kv: kv[1])
+    lis = "".join(f'<li value="{n}">{E(REFS["refs"][k][0])}' + (f' <a class="u" href="{html.escape(REFS["refs"][k][1])}">{short(REFS["refs"][k][1])}</a>' if REFS["refs"][k][1] and "doi.org" not in REFS["refs"][k][1] else "") + "</li>" for k, n in items)
+    return f'<h2 class="newpage">References</h2><p class="lede">Product labels change: the links open the current US label on DailyMed or the UK SmPC on EMC. Doses on this card were last reviewed {REVIEWED}.</p><ol class="refs">{lis}</ol>'
+body += refs_html()
 doc = f'<!doctype html><meta charset="utf-8"><title>{TITLE}</title><style>{CSS}</style>{body}'
 tmp = pathlib.Path("/tmp/abx_card.html"); tmp.write_text(doc, encoding="utf-8")
 
