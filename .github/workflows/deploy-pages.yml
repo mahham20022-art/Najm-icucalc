@@ -36,6 +36,7 @@ jobs:
           cp install.js               _site/install.js
           cp -r scores                _site/scores
           cp privacy-policy.html      _site/privacy-policy.html
+          cp abx-card.pdf             _site/abx-card.pdf
           cp sitemap.xml              _site/sitemap.xml
           cp robots.txt               _site/robots.txt
           cp CNAME                    _site/CNAME
@@ -43,6 +44,7 @@ jobs:
           cp google*.html             _site/ 2>/dev/null || true
           mkdir -p _site/icons
           cp icons/*.png              _site/icons/
+          cp icons/*.jpg icons/*.svg icons/*.webp icons/*.ico _site/icons/ 2>/dev/null || true
           # A .nojekyll so GitHub Pages serves files starting with _ or .
           touch _site/.nojekyll
           # Preserve other projects that used to live in gh-pages root
