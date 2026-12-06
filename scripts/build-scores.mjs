@@ -58,8 +58,9 @@ function bands(sc) {
 }
 
 const CSS = `*{box-sizing:border-box}body{margin:0;background:#060d19;color:#eaf1fb;font:16.5px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
-a{color:#38bdf8}header,main,footer{max-width:760px;margin:0 auto;padding:0 18px}
-header{display:flex;align-items:center;gap:10px;padding-top:16px;padding-bottom:16px;border-bottom:1px solid #1a2942}
+a{color:#38bdf8}header,main,footer,nav{max-width:760px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;gap:10px;padding-top:16px;padding-bottom:12px}
+nav{display:flex;gap:16px;font-size:14px;padding-bottom:12px;border-bottom:1px solid #1a2942}nav a{color:#9fb0c8;text-decoration:none}nav a.on{color:#22d3ee;font-weight:700}
 .brand{color:#eaf1fb;text-decoration:none;font-weight:700;letter-spacing:-.01em}.brand b{color:#22d3ee}
 .cta{margin-left:auto;background:#22d3ee;color:#001018;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;font-size:14px}
 .k{margin:28px 0 6px;font:700 11.5px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#22d3ee}
@@ -81,7 +82,7 @@ const head = (title, desc, path, ld) => `<!doctype html><html lang="en"><head><m
 <meta property="og:title" content="${E(title)}"><meta property="og:description" content="${E(desc)}"><meta property="og:url" content="${BASE}/${path}"><meta property="og:site_name" content="Najm ICUCalc">
 <meta name="theme-color" content="#060d19"><link rel="icon" href="/icons/icon-192.png"><style>${CSS}</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>${GC}</head><body>
-<header><a class="brand" href="/scores/">Najm <b>ICUCalc</b></a><a class="cta" href="/#scores">Open the full app</a></header><main>`;
+<header><a class="brand" href="/">Najm <b>ICUCalc</b></a><a class="cta" href="/#scores">Open the full app</a></header><nav><a href="/scores/" class="on">Scores</a><a href="/antibiotics/">Antibiotics</a><a href="/calc/">Calculators</a></nav><main>`;
 const foot = `</main><footer>Najm ICUCalc is a free bedside calculator by Dr Mohamed Najm, published by <a href="https://thetract.org/">The Tract</a> and listed in the LITFL App Store. Decision support only: check every result against the patient and your local protocols.</footer></body></html>`;
 
 // Quiet pointer to the ICU practice questions that moved to Med100 (one line, no banner).

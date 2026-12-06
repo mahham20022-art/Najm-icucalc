@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build crawlable score pages and sitemap (read from index.html)
-        run: node scripts/build-scores.mjs
+        run: node scripts/build-scores.mjs && node scripts/build-pages.mjs
 
       - name: Stage site (root + preserve /ash, /cinemind, /design from gh-pages)
         run: |
@@ -35,6 +35,8 @@ jobs:
           cp sw.js                    _site/sw.js
           cp install.js               _site/install.js
           cp -r scores                _site/scores
+          cp -r antibiotics           _site/antibiotics
+          cp -r calc                  _site/calc
           cp privacy-policy.html      _site/privacy-policy.html
           cp abx-card.pdf             _site/abx-card.pdf
           cp sitemap.xml              _site/sitemap.xml
