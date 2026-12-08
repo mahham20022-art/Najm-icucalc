@@ -5,7 +5,7 @@ Body text is kept at 10 px (7.5 pt) or larger; rows never split across pages; he
 import re, json, subprocess, html, sys, pathlib, asyncio
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "the-tract/assets/fonts")
-TITLE, VERSION, REVIEWED, APPV = "ICU Antibiotic Dosing Card", "1.4", "8 December 2026", "1.8.0"
+TITLE, VERSION, REVIEWED, APPV = "ICU Antibiotic Dosing Card", "1.5", "8 December 2026", "1.8.1"
 
 s = (ROOT / "index.html").read_text(encoding="utf-8")
 a, b = s.index("const ABX = ["), s.index("const ABX_CLASSES")
@@ -96,8 +96,9 @@ body = f'''
 <h2>On CRRT (CVVHDF, effluent 25–30 mL/kg/h){sup(REFS["crrt"])}</h2>
 <table class="t crrt"><thead><tr><th style="width:20%">Drug</th><th style="width:46%">Dose on CRRT</th><th>Note</th></tr></thead><tbody>{crrt}</tbody></table>
 <div class="boxes"><div class="box"><h3>Mode and dose</h3><ul>
-<li><b>CVVH:</b> same doses as CVVHDF. <b>CVVHD:</b> vancomycin and teicoplanin cleared ~10% less.</li>
+<li><b>CVVH:</b> same doses as CVVHDF. <b>CVVHD:</b> small molecules as shown; vancomycin and teicoplanin cleared ~10% less: same load, maintenance by levels.</li>
 <li><b>High effluent (35–45 mL/kg/h):</b> 25–40% more clearance: shorten the interval or raise the dose; levels strongly advised.</li>
+<li><b>Low effluent (&lt; 25 mL/kg/h):</b> less removal: same load, longer interval or lower maintenance.</li>
 <li><b>SCUF</b> removes fluid, not drug: dose by the patient's CrCl.</li></ul></div>
 <div class="box"><h3>References</h3><p>The small numbers after each drug and heading point to the numbered references on the last page: the product label or guideline each dose comes from. General: HAP/VAP {sup(["hapvap"])} · resistant Gram-negatives {sup(["idsa_amr"])}.</p></div></div>
 {LEGEND}'''
