@@ -1892,7 +1892,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
         <input id="abxSearch" type="search" placeholder="Search antibiotic…" autocomplete="off" />
       </div>
-      <div class="module-src">Sources: Sanford Guide to Antimicrobial Therapy, 2024; IDSA/ATS HAP/VAP guideline, 2016; product labels (FDA, EMA SmPC); Tsuji BT et al. International consensus guidelines for the polymyxins, Pharmacotherapy 2019;39:10–39; Nation RL et al. Clin Infect Dis 2017;64:565–71; Nicolau DP et al. Antimicrob Agents Chemother 1995;39:650–5 (Hartford nomogram). Give the full first dose whatever the kidney: renal bands adjust the maintenance dose or interval, not the load.</div>
+      <div class="module-src">Sources: Sanford Guide to Antimicrobial Therapy, 56th ed., 2026; IDSA/ATS HAP/VAP guideline, 2016; product labels (FDA, EMA SmPC); Tsuji BT et al. International consensus guidelines for the polymyxins, Pharmacotherapy 2019;39:10–39; Nation RL et al. Clin Infect Dis 2017;64:565–71; Nicolau DP et al. Antimicrob Agents Chemother 1995;39:650–5 (Hartford nomogram). Give the full first dose whatever the kidney: renal bands adjust the maintenance dose or interval, not the load.</div>
       <div class="chips" id="abxClassChips"></div>
       <div class="cards" id="abxCards" aria-live="polite"></div>
       <div class="abx-card" id="abxCard">
@@ -2426,7 +2426,7 @@
           <div class="sub" style="margin-top:10px">
             <b>Golden rules on CRRT:</b> (1) always give the <em>full loading dose</em> — Vd is unchanged or increased in sepsis. (2) Under-dosing is more dangerous than over-dosing in sepsis — therapeutic failure + resistance. (3) Use <em>extended / continuous infusion</em> for β-lactams when possible. (4) Request TDM for vancomycin, aminoglycosides, voriconazole. (5) Effluent rate affects clearance linearly — if increased to 35 – 40 mL/kg/hr (e.g. intoxication), raise antibiotic doses proportionally.
           </div>
-          <div class="src">Sources: Heintz BH et al. Pharmacotherapy 2009;29:562–77 (CRRT drug dosing). Jamal JA et al. Crit Care 2015 (β-lactam PK in CRRT). Roberts JA et al. Lancet Infect Dis 2014. Tsuji BT et al. International consensus guidelines for polymyxins. Pharmacotherapy 2019;39:10–39. Rybak MJ et al. ASHP/IDSA vancomycin 2020. Jarvis JN et al. AMBITION. NEJM 2022;386:1109–20. Sanford Guide to Antimicrobial Therapy 2024.</div>
+          <div class="src">Sources: Heintz BH et al. Pharmacotherapy 2009;29:562–77 (CRRT drug dosing). Jamal JA et al. Crit Care 2015 (β-lactam PK in CRRT). Roberts JA et al. Lancet Infect Dis 2014. Tsuji BT et al. International consensus guidelines for polymyxins. Pharmacotherapy 2019;39:10–39. Rybak MJ et al. ASHP/IDSA vancomycin 2020. Jarvis JN et al. AMBITION. NEJM 2022;386:1109–20. Sanford Guide to Antimicrobial Therapy, 56th ed., 2026.</div>
           <div class="src rev">Content reviewed 17 Nov 2026 against the sources above. Check it against your unit's protocol.</div>
         </div>
 
@@ -3217,6 +3217,8 @@
         <ul>
           <li><b>Dose wording — meropenem:</b> renal bands now give the meningitis dose too (2 g unit dose: 26–50 mL/min 2 g q12h; 10–25 1 g q12h; &lt; 10 1 g q24h). Source: Meronem SmPC, section 4.2.</li>
           <li><b>CRRT badges:</b> CVVHD no longer advises a lower dose for β-lactams and other small molecules (only vancomycin and teicoplanin, which diffusion clears less); the CVVHD and low-effluent notes now point the right way (less clearance, so the same or a longer interval); voriconazole is marked “no change” for every mode and effluent (hepatic clearance; Grensemann 2021).</li>
+          <li><b>CrCl band edges follow the US labels exactly:</b> piperacillin-tazobactam (&gt; 40 / 20–40), cefepime (&gt; 60 / 30–60), aztreonam (&gt; 30 / 10–30), acyclovir and fluconazole (&gt; 50), oseltamivir (&gt; 60 / &gt; 30–60 / &gt; 10–30). The dose is now matched on the whole-number CrCl shown in the badge, as the card prints it.</li>
+          <li>CRRT: metronidazole marked “no change” for every mode and effluent (hepatic clearance; Heintz 2009). Antibiotics sources cite the Sanford Guide 56th edition (2026).</li>
           <li>Antibiotics tab: full first dose whatever the kidney (as on the Dosing Card). Antibiotic Dosing Card v1.5.</li>
         </ul>
         <h4>1.8.0 <span>· 8 December 2026</span></h4>
@@ -4196,7 +4198,7 @@ function bindInfusionControls() {
 const ABX = [
   { id: "pipTazo", name: "Piperacillin-tazobactam", cls: "β-lactam",
     std: "4.5 g IV q6h (or extended infusion: 4.5 g over 4 h q8h)",
-    crcl: [[40, 1e9, "4.5 g q6h"], [20, 40, "3.375 g q6h"], [0, 20, "2.25 g q6h"]],
+    crcl: [[41, 1e9, "4.5 g q6h"], [20, 41, "3.375 g q6h"], [0, 20, "2.25 g q6h"]],
     ind: "HAP/VAP, complicated intra-abdominal, febrile neutropenia" },
   { id: "meropenem", name: "Meropenem", cls: "Carbapenem",
     std: "1 g IV q8h (2 g q8h for CNS)",
@@ -4209,7 +4211,7 @@ const ABX = [
     ind: "Similar to meropenem — avoid in seizure risk" },
   { id: "cefepime", name: "Cefepime", cls: "Cephalosporin",
     std: "2 g IV q8h",
-    crcl: [[60, 1e9, "2 g q8h"], [30, 60, "2 g q12h"], [11, 30, "2 g q24h"], [0, 11, "1 g q24h"]],
+    crcl: [[61, 1e9, "2 g q8h"], [30, 61, "2 g q12h"], [11, 30, "2 g q24h"], [0, 11, "1 g q24h"]],
     ind: "HAP, pyelonephritis, febrile neutropenia, MDR gram-negatives" },
   { id: "ceftriaxone", name: "Ceftriaxone", cls: "Cephalosporin",
     std: "2 g IV q24h (q12h for meningitis)",
@@ -4235,7 +4237,7 @@ const ABX = [
     ind: "Aspiration pneumonia, intra-abdominal, SSTI" },
   { id: "aztreonam", name: "Aztreonam", cls: "Monobactam",
     std: "2 g IV q8h",
-    crcl: [[30, 1e9, "2 g q8h"], [10, 30, "1 g q8h"], [0, 10, "500 mg q8h"]],
+    crcl: [[31, 1e9, "2 g q8h"], [10, 31, "1 g q8h"], [0, 10, "500 mg q8h"]],
     ind: "Gram-negative coverage in β-lactam allergy" },
   { id: "vanco", name: "Vancomycin", cls: "Anti-MRSA glycopeptide",
     std: "15–20 mg/kg IV q8–12h (load 25–30 mg/kg critical)",
@@ -4328,7 +4330,7 @@ const ABX = [
     notes: "14 mmol sodium per gram (8 g ≈ 112 mmol): watch hypernatraemia and fluid overload. Hypokalaemia: monitor K⁺ and replace. Resistance emerges on monotherapy. Post-dilution CVVHF: no adjustment (Fomicyt SmPC)." },
   { id: "fluconazole", name: "Fluconazole", cls: "Antifungal (azole)",
     std: "Load 800 mg, then 400 mg IV q24h",
-    crcl: [[50, 1e9, "400–800 mg q24h"], [0, 50, "50% of dose q24h"]],
+    crcl: [[51, 1e9, "400–800 mg q24h"], [0, 51, "50% of dose q24h"]],
     ind: "Candidiasis (non-krusei/non-glabrata)" },
   { id: "vorico", name: "Voriconazole", cls: "Antifungal (azole)",
     std: "Load 6 mg/kg q12h × 2, then 4 mg/kg q12h",
@@ -4364,7 +4366,7 @@ const ABX = [
     notes: "Intermediate option between conventional and liposomal; usually liposomal preferred." },
   { id: "acyclovir", name: "Acyclovir", cls: "Antiviral",
     std: "10 mg/kg IV q8h",
-    crcl: [[50, 1e9, "10 mg/kg q8h"], [25, 50, "10 mg/kg q12h"], [10, 25, "10 mg/kg q24h"], [0, 10, "5 mg/kg q24h"]],
+    crcl: [[51, 1e9, "10 mg/kg q8h"], [25, 51, "10 mg/kg q12h"], [10, 25, "10 mg/kg q24h"], [0, 10, "5 mg/kg q24h"]],
     ind: "HSV encephalitis, VZV pneumonitis" },
   { id: "ganciclovir", name: "Ganciclovir (IV)", cls: "Antiviral",
     std: "Induction 5 mg/kg q12h; maintenance 5 mg/kg q24h",
@@ -4373,14 +4375,15 @@ const ABX = [
     notes: "Myelotoxic: check blood counts. Renal bands from the Cymevene SmPC." },
   { id: "oseltamivir", name: "Oseltamivir", cls: "Antiviral",
     std: "75 mg PO q12h",
-    crcl: [[60, 1e9, "75 mg q12h"], [30, 60, "30 mg q12h"], [10, 30, "30 mg q24h"], [0, 10, "HD: 30 mg after each session; otherwise not recommended"]],
+    crcl: [[61, 1e9, "75 mg q12h"], [31, 61, "30 mg q12h"], [11, 31, "30 mg q24h"], [0, 11, "HD: 30 mg after each session; otherwise not recommended"]],
     ind: "Influenza A/B" },
 ];
 const ABX_CLASSES = ["all", ...Array.from(new Set(ABX.map(a => a.cls)))];
 
 function abxDose(a, crcl) {
   if (crcl == null) return { label: a.std, active: false };
-  for (const [lo, hi, dose] of a.crcl) if (crcl >= lo && crcl < hi) return { label: dose, active: true };
+  const c = Math.round(crcl); // match on the whole number shown in the badge, as the label and the card print bands
+  for (const [lo, hi, dose] of a.crcl) if (c >= lo && c < hi) return { label: dose, active: true };
   return { label: a.std, active: false };
 }
 function renderAntibiotics() {
@@ -5134,7 +5137,7 @@ const CRRT_ABX = {
       { drug:"Linezolid",              base:"600 mg IV q 12 h",      profile:"fixed",    note:"No adjustment — minor CRRT clearance." },
       { drug:"Tedizolid",              base:"200 mg IV q 24 h",      profile:"fixed",    note:"No adjustment." },
       { drug:"Clindamycin",            base:"600 – 900 mg IV q 8 h",  profile:"protein",  note:"Highly protein-bound — no adjustment." },
-      { drug:"Metronidazole",          base:"500 mg IV q 8 h",        profile:"clearedS" },
+      { drug:"Metronidazole",          base:"500 mg IV q 8 h",        profile:"fixed",    note:"Mainly hepatic clearance: no adjustment for CRRT mode or effluent (Heintz 2009)." },
       { drug:"TMP-SMX",                base:"TMP 5 mg/kg IV q 8 – 12 h (Pneumocystis); monitor K⁺", profile:"clearedS" },
     ],
   },
@@ -6387,7 +6390,7 @@ const REFERENCES = [
 
   // Antibiotics
   "__H__ Antibiotics",
-  "Gilbert DN et al. The Sanford Guide to Antimicrobial Therapy 2024.",
+  "Gilbert DN et al. The Sanford Guide to Antimicrobial Therapy, 56th ed., 2026.",
   "Kalil AC et al. Management of Adults with HAP/VAP — IDSA/ATS 2016. Clin Infect Dis 2016;63(5):e61–e111.",
   "Rybak MJ et al. Therapeutic monitoring of vancomycin — consensus guideline of ASHP/IDSA/PIDS/SIDP (AUC-guided). Am J Health-Syst Pharm 2020;77(11):835–64.",
 
