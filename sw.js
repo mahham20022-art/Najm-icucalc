@@ -7,7 +7,7 @@
      ASSETS    = cache-first for icons/CSS/JS/manifest (stable)
      IMAGES    = cache-first with size cap for user-added images
 */
-const VERSION  = "v102"; // 1.8.0 gentamicin/tobramycin Hartford 7 mg/kg
+const VERSION  = "v103"; // 1.8.1 audit: meropenem meningitis bands, CRRT badges
 const PRECACHE = `najm-precache-${VERSION}`;
 const RUNTIME  = `najm-runtime-${VERSION}`;
 const ASSETS   = `najm-assets-${VERSION}`;

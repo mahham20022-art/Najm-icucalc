@@ -30,6 +30,8 @@
     "fomicyt": ["Fomicyt (fosfomycin IV) Summary of Product Characteristics, EMC.", "https://www.medicines.org.uk/emc/search?q=fomicyt"],
     "diflucan":["Diflucan (fluconazole) US prescribing information.", "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=diflucan"],
     "vfend":   ["Vfend (voriconazole) US prescribing information.", "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=vfend"],
+    "grensemann": ["Grensemann J et al. Voriconazole pharmacokinetics are not altered in critically ill patients with acute-on-chronic liver failure and continuous renal replacement therapy. Microorganisms 2021;9:2087. doi:10.3390/microorganisms9102087", "https://doi.org/10.3390/microorganisms9102087"],
+    "meronem": ["Meronem (meropenem) UK SmPC, section 4.2.", "https://www.medicines.org.uk/emc/product/9834/smpc"],
     "cancidas":["Cancidas (caspofungin) US prescribing information.", "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=cancidas"],
     "mycamine":["Mycamine (micafungin) US prescribing information.", "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=mycamine"],
     "eraxis":  ["Eraxis (anidulafungin) US prescribing information.", "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=eraxis"],
@@ -47,14 +49,14 @@
     "kdigo":   ["KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl 2012;2:1–138.", "https://kdigo.org/guidelines/acute-kidney-injury/"]
   },
   "drugs": {
-    "pipTazo": ["zosyn"], "meropenem": ["merrem"], "imipenem": ["primaxin"], "cefepime": ["maxipime"],
+    "pipTazo": ["zosyn"], "meropenem": ["merrem", "meronem"], "imipenem": ["primaxin"], "cefepime": ["maxipime"],
     "ceftriaxone": ["rocephin"], "cefazolin": ["cefazolin"], "ceftazidime": ["fortaz"], "ceftazAvi": ["avycaz"],
     "ampSulbactam": ["unasyn"], "aztreonam": ["azactam"], "vanco": ["rybak", "sanford"], "teicoplanin": ["targocid"],
     "linezolid": ["zyvox"], "tedizolid": ["sivextro"], "daptomycin": ["cubicin"], "levo": ["levaquin"], "cipro": ["cipro"],
     "metro": ["flagyl"], "azithro": ["zithromax"], "clindamycin": ["cleocin"], "tmpsmx": ["bactrim"],
     "amikacin": ["nicolau", "sanford"], "gent": ["nicolau", "sanford"], "tobramycin": ["nicolau", "sanford"],
     "colistin": ["tsuji", "nation"], "polymyxinB": ["tsuji"], "tigecycline": ["tygacil", "idsa_amr"], "fosfomycinIV": ["fomicyt"],
-    "fluconazole": ["diflucan"], "vorico": ["vfend"], "caspo": ["cancidas"], "mica": ["mycamine"], "anidula": ["eraxis"],
+    "fluconazole": ["diflucan"], "vorico": ["vfend", "grensemann"], "caspo": ["cancidas"], "mica": ["mycamine"], "anidula": ["eraxis"],
     "ampho-l": ["ambisome", "ambition"], "ampho-c": ["fungizone"], "ampho-abcd": ["abelcet"],
     "acyclovir": ["acyclovir"], "ganciclovir": ["cymevene"], "oseltamivir": ["tamiflu"]
   },
