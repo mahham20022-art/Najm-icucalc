@@ -3219,6 +3219,7 @@
           <li><b>CRRT badges:</b> CVVHD no longer advises a lower dose for β-lactams and other small molecules (only vancomycin and teicoplanin, which diffusion clears less); the CVVHD and low-effluent notes now point the right way (less clearance, so the same or a longer interval); voriconazole is marked “no change” for every mode and effluent (hepatic clearance; Grensemann 2021).</li>
           <li><b>CrCl band edges follow the US labels exactly:</b> piperacillin-tazobactam (&gt; 40 / 20–40), cefepime (&gt; 60 / 30–60), aztreonam (&gt; 30 / 10–30), acyclovir and fluconazole (&gt; 50), oseltamivir (&gt; 60 / &gt; 30–60 / &gt; 10–30). The dose is now matched on the whole-number CrCl shown in the badge, as the card prints it.</li>
           <li>CRRT: metronidazole marked “no change” for every mode and effluent (hepatic clearance; Heintz 2009). Antibiotics sources cite the Sanford Guide 56th edition (2026).</li>
+          <li>Oseltamivir below CrCl 11: haemodialysis 30 mg at once, then 30 mg after each session (≤ 5 days); CAPD a single 30 mg dose (Tamiflu US label).</li>
           <li>Antibiotics tab: full first dose whatever the kidney (as on the Dosing Card). Antibiotic Dosing Card v1.5.</li>
         </ul>
         <h4>1.8.0 <span>· 8 December 2026</span></h4>
@@ -4375,7 +4376,7 @@ const ABX = [
     notes: "Myelotoxic: check blood counts. Renal bands from the Cymevene SmPC." },
   { id: "oseltamivir", name: "Oseltamivir", cls: "Antiviral",
     std: "75 mg PO q12h",
-    crcl: [[61, 1e9, "75 mg q12h"], [31, 61, "30 mg q12h"], [11, 31, "30 mg q24h"], [0, 11, "HD: 30 mg after each session; otherwise not recommended"]],
+    crcl: [[61, 1e9, "75 mg q12h"], [31, 61, "30 mg q12h"], [11, 31, "30 mg q24h"], [0, 11, "HD: 30 mg at once, then 30 mg after each session (≤ 5 days) · CAPD: a single 30 mg dose · no dialysis: not recommended"]],
     ind: "Influenza A/B" },
 ];
 const ABX_CLASSES = ["all", ...Array.from(new Set(ABX.map(a => a.cls)))];
