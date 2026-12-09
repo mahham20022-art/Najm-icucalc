@@ -633,6 +633,43 @@
     .assistant-btn { padding: 8px 9px; }
   }
 
+  /* ─────────── Find (search every calculator, score and bundle) ─────────── */
+  .find-btn {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px 6px 10px;
+    background: rgba(56,189,248,.08);
+    border: 1px solid rgba(56,189,248,.3);
+    border-radius: var(--r-pill);
+    color: var(--brand-3);
+    font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+    cursor: pointer; transition: background .15s, border-color .15s, transform .12s;
+  }
+  .find-btn svg { width: 14px; height: 14px; }
+  .find-btn:hover { background: rgba(56,189,248,.16); border-color: var(--brand); }
+  .find-btn:active { transform: scale(0.96); }
+  .find-btn + .assistant-btn { margin-left: 8px; }
+  @media (max-width: 480px) { .find-btn span { display: none; } .find-btn { padding: 8px 9px; } }
+  .find-overlay { position: fixed; inset: 0; z-index: 210; background: rgba(3,8,15,.72); backdrop-filter: blur(6px); display: none; padding: max(12px, env(safe-area-inset-top)) 12px 12px; }
+  .find-overlay.open { display: block; }
+  .find-box { max-width: 620px; margin: 6vh auto 0; background: #0b1624; border: 1px solid rgba(56,189,248,.3); border-radius: 18px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.8), 0 0 40px -18px rgba(34,211,238,.5); overflow: hidden; }
+  @media (max-width: 600px) { .find-box { margin-top: 0; } }
+  .find-in { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid rgba(56,189,248,.15); }
+  .find-in svg { width: 18px; height: 18px; color: var(--brand); flex: none; }
+  .find-in input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #e6f1fb; font-size: 17px; padding: 6px 0; }
+  .find-in button { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: #9fb3c8; border-radius: 8px; font-size: 12px; padding: 6px 10px; cursor: pointer; }
+  .find-list { list-style: none; margin: 0; padding: 6px; max-height: min(62vh, 520px); overflow-y: auto; }
+  .find-list li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; cursor: pointer; }
+  .find-list li[aria-selected="true"], .find-list li:hover { background: rgba(34,211,238,.1); }
+  .find-list .ft { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; color: #e6f1fb; font-weight: 700; font-size: 15px; }
+  .find-list .fm { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .05em; color: var(--brand-3); background: rgba(56,189,248,.1); border-radius: 999px; padding: 2px 8px; }
+  .find-list .fs { color: #8aa0b6; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .find-list .fx .ft { font-weight: 600; color: #b9cadb; }
+  .find-empty { padding: 16px 14px; color: #8aa0b6; font-size: 14px; }
+  .find-hint { padding: 8px 14px 10px; color: #5f7489; font-size: 11.5px; border-top: 1px solid rgba(56,189,248,.1); }
+  .find-flash { animation: findFlash 1.8s ease-out; }
+  @keyframes findFlash { 0%, 30% { box-shadow: 0 0 0 2px var(--brand), 0 0 30px -4px rgba(34,211,238,.7); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
   /* ─────────── Modal ─────────── */
   .modal-overlay {
     position: fixed; inset: 0; z-index: 200;
@@ -1737,6 +1774,10 @@
           <small>ICU / CCU</small>
         </div>
       </div>
+      <button class="find-btn" type="button" id="findBtn" aria-label="Find a score, calculator or drug" title="Find (press /)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Find</span>
+      </button>
       <button class="assistant-btn" type="button" id="assistantBtn" aria-label="Open Smart Assistant" title="Ask an AI about this patient">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.3 5.2 5.7.5-4.3 3.8 1.3 5.6L12 14.3l-5 2.8 1.3-5.6L4 7.7l5.7-.5L12 2Z"/></svg>
         <span>Smart Assistant</span>
@@ -3114,11 +3155,11 @@
             <li>Not a regulated medical device.</li>
           </ul></dd>
           <dt>Version</dt>
-          <dd>1.8.1 · last reviewed 8 December 2026.</dd>
+          <dd>1.8.2 · last clinical review 8 December 2026.</dd>
           <dt>Report a suspected error</dt>
           <dd>Say what you entered, what the app showed and what you expected, with a source if you have one. Leave out patient identifiers.</dd>
         </dl>
-        <a class="contact-mail" href="mailto:contact@thetract.org?subject=ICUCalc%20error%20report%20v1.8.1&amp;body=Calculator%20or%20tab%3A%0AValues%20entered%3A%0AResult%20shown%3A%0AWhat%20you%20expected%2C%20and%20the%20source%3A%0ADevice%20and%20browser%3A%0A%0A%28Please%20leave%20out%20patient%20identifiers.%29">
+        <a class="contact-mail" href="mailto:contact@thetract.org?subject=ICUCalc%20error%20report%20v1.8.2&amp;body=Calculator%20or%20tab%3A%0AValues%20entered%3A%0AResult%20shown%3A%0AWhat%20you%20expected%2C%20and%20the%20source%3A%0ADevice%20and%20browser%3A%0A%0A%28Please%20leave%20out%20patient%20identifiers.%29">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <span>Report an error · contact@thetract.org</span>
         </a>
@@ -3155,7 +3196,7 @@
         <div class="row"><span class="k">Learn more</span><span class="v"><a href="https://www.medmastery.com/?utm_source=litfl-appstore&amp;utm_medium=builder&amp;utm_campaign=najm-icucalc" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">Medmastery</a>, the clinical courses behind LITFL</span></div>
         <div class="row"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/dr-mohamed-najm-aldeen-aa6452135" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">linkedin.com/in/dr-mohamed-najm-aldeen</a></span></div>
         <div class="row"><span class="k">GitHub</span><span class="v"><a href="https://github.com/mahham20022-art" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">@mahham20022-art</a></span></div>
-        <div class="row"><span class="k">Version</span><span class="v">1.8.1</span></div>
+        <div class="row"><span class="k">Version</span><span class="v">1.8.2</span></div>
         <div class="row"><span class="k">Last reviewed</span><span class="v">8 Dec 2026</span></div>
       </div>
 
@@ -3213,6 +3254,10 @@
       <div class="card"><section class="tract-family" aria-label="More from The Tract" style="margin:28px auto 10px;max-width:760px;padding:0 16px;text-align:center;color:inherit"><p style="margin:0 0 14px;font:700 11px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.72">More from The Tract · free</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:14px 8px"><a href="https://learneeg.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://learneeg.thetract.org/icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Montage</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Learn to read EEG</span></a><a href="https://compass.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://compass.thetract.org/icons/Icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Seizure Compass</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Seizure or mimic?</span></a><a href="https://neuromaze.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://neuromaze.thetract.org/logo-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">NeuroMaze</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Neuroanatomy game</span></a><a href="https://med100.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://med100.thetract.org/icons/Icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Med100</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">100 days of medicine</span></a><a href="https://thermind.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://thermind.thetract.org/icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">THERMIND</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Fever after brain injury</span></a></div></section></div>
       <div class="card changelog" id="changelog">
         <h3>Changelog</h3>
+        <h4>1.8.2 <span>· 9 December 2026</span></h4>
+        <ul>
+          <li><b>Find:</b> one search across every tab. Tap Find (or press / on a keyboard), type part of a name such as “has bled”, “nihss” or “osmolality”, and it opens the right tab and takes you straight to that card. It can also pass the word to the drug, antibiotic and antidote searches. No doses or formulas changed.</li>
+        </ul>
         <h4>1.8.1 <span>· 8 December 2026</span></h4>
         <ul>
           <li><b>Dose wording — meropenem:</b> renal bands now give the meningitis dose too (2 g unit dose: 26–50 mL/min 2 g q12h; 10–25 1 g q12h; &lt; 10 1 g q24h). Source: Meronem SmPC, section 4.2.</li>
@@ -3603,7 +3648,7 @@
   <footer>
     <div class="fine"><strong>Reference aid — not a medical device.</strong> Always verify against institutional protocols and drug labels.</div>
     <div style="margin-top:8px">Reference pages: <a href="/scores/" style="color:var(--brand-3)">Scores</a> · <a href="/antibiotics/" style="color:var(--brand-3)">Antibiotic dosing</a> · <a href="/calc/" style="color:var(--brand-3)">Calculators</a></div>
-    <div style="margin-top:8px">© <span id="year"></span> Najm ICUCalc v1.8.1 · last reviewed 8 Dec 2026 · Designed by Dr. Mohamed Najm · <a href="https://apps.litfl.com/najm-icucalc" target="_blank" rel="noopener" data-rev="footer" style="color:var(--brand-3)">★ Write a review</a></div>
+    <div style="margin-top:8px">© <span id="year"></span> Najm ICUCalc v1.8.2 · last reviewed 8 Dec 2026 · Designed by Dr. Mohamed Najm · <a href="https://apps.litfl.com/najm-icucalc" target="_blank" rel="noopener" data-rev="footer" style="color:var(--brand-3)">★ Write a review</a></div>
   </footer>
 </div>
 
@@ -6885,6 +6930,102 @@ document.addEventListener("click", function (e) {
 .rev-btn{display:flex;gap:12px;align-items:center;margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.35);color:inherit;text-decoration:none}
 .rev-btn .rev-stars{font-size:14px;flex:none}.rev-btn b{display:block;color:var(--brand-3);font-size:15px}.rev-btn small{display:block;opacity:.8;font-size:12.5px;line-height:1.45;margin-top:2px}
 </style>
+<div class="find-overlay" id="findOverlay" role="dialog" aria-modal="true" aria-label="Find">
+  <div class="find-box">
+    <div class="find-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="findInput" type="search" autocomplete="off" spellcheck="false" placeholder="Find a score, calculator or drug (e.g. HAS-BLED)" aria-controls="findList" />
+      <button type="button" id="findClose">Esc</button>
+    </div>
+    <ul class="find-list" id="findList" role="listbox"></ul>
+    <div class="find-hint">↑ ↓ to move · Enter to open · type / anywhere to search</div>
+  </div>
+</div>
+<script>/* Find: one search across every calculator, score and bundle in every tab. Picks the tab, scrolls to the card and flashes it. */
+(function () {
+  const ov = document.getElementById("findOverlay"), inp = document.getElementById("findInput"), list = document.getElementById("findList");
+  if (!ov) return;
+  const norm = s => (s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const tabLabel = m => { const t = document.querySelector('#tabs .tab[data-tab="' + m + '"]'); return t ? t.textContent.trim() : m; };
+  const SKIP = { about: 1, notes: 1 };
+  const DYN = ["renderAntibiotics", "renderAntidotes", "renderRSI", "renderNeuro", "renderSepsis"];
+  let items = [], sel = 0, shown = [];
+  function build() {
+    DYN.forEach(f => { try { if (typeof window[f] === "function") window[f](); } catch (_) {} });
+    items = []; const seen = new Set();
+    document.querySelectorAll("section.module").forEach(sec => {
+      const mod = sec.id.replace(/^m-/, ""); if (SKIP[mod]) return;
+      items.push({ title: tabLabel(mod), mod, sub: "Open the " + tabLabel(mod) + " tab", tab: true, n: norm(tabLabel(mod)) });
+      sec.querySelectorAll("h2, h3").forEach(h => {
+        const title = h.textContent.replace(/\s+/g, " ").trim(); if (!title || title.length > 80) return;
+        const key = mod + "|" + title; if (seen.has(key)) return; seen.add(key);
+        const card = h.closest(".card") || h.parentElement;
+        const subEl = card && card.querySelector(".sub");
+        const sub = subEl ? subEl.textContent.replace(/\s+/g, " ").trim() : "";
+        items.push({ title, mod, sub, n: norm(title), ns: norm(sub) });
+      });
+    });
+  }
+  function score(it, q, qc, toks) {
+    const t = it.n, tc = t.replace(/ /g, "");
+    if (tc === qc) return 100;
+    if (tc.startsWith(qc)) return 85 - Math.min(10, tc.length - qc.length) / 2;
+    if (t.split(" ").some(w => w.startsWith(qc))) return 70;
+    if (tc.includes(qc)) return 60;
+    if (toks.every(k => t.includes(k))) return 50;
+    if (it.ns && toks.every(k => it.ns.includes(k) || t.includes(k))) return 25;
+    return 0;
+  }
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function render() {
+    const q = norm(inp.value), qc = q.replace(/ /g, ""), toks = q.split(" ").filter(Boolean);
+    if (!q) { shown = []; list.innerHTML = '<li class="find-empty" aria-disabled="true">Start typing: a score, a calculator, a bundle or a drug.</li>'; return; }
+    shown = items.map(it => ({ it, s: score(it, q, qc, toks) - (it.tab ? 5 : 0) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 8).map(x => x.it);
+    const raw = inp.value.trim(), best = shown.length ? score(shown[0], q, qc, toks) : 0;
+    if (best < 85) [["infusions", "drugSearch", "drugs"], ["antibiotics", "abxSearch", "antibiotics"], ["antidotes", "antSearch", "antidotes"]].forEach(([mod, id, what]) => {
+      if (document.getElementById(id)) shown.push({ title: "Search " + what + " for “" + raw + "”", mod, fill: id, fx: true });
+    });
+    sel = 0;
+    list.innerHTML = shown.map((it, i) => '<li role="option" id="fo' + i + '" data-i="' + i + '" aria-selected="' + (i === sel) + '"' + (it.fx ? ' class="fx"' : "") + '><span class="ft"><span>' + esc(it.title) + '</span><span class="fm">' + esc(tabLabel(it.mod)) + '</span></span>' + (it.sub ? '<span class="fs">' + esc(it.sub) + "</span>" : "") + "</li>").join("");
+  }
+  function mark() { list.querySelectorAll("li[data-i]").forEach(li => { const on = +li.dataset.i === sel; li.setAttribute("aria-selected", on); if (on) { li.scrollIntoView({ block: "nearest" }); inp.setAttribute("aria-activedescendant", li.id); } }); }
+  function go(it) {
+    close();
+    const tab = document.querySelector('#tabs .tab[data-tab="' + it.mod + '"]');
+    if (tab && !tab.classList.contains("active")) tab.click();
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "icucalc/find/" + (it.fill ? it.mod + "-search" : norm(it.title).replace(/ /g, "-").slice(0, 40)), event: true }); } catch (_) {}
+    if (it.fill) { const f = document.getElementById(it.fill); if (f) { f.value = inp.value.trim(); f.dispatchEvent(new Event("input", { bubbles: true })); setTimeout(() => f.scrollIntoView({ block: "center" }), 60); } return; }
+    if (it.tab) return;
+    setTimeout(() => {
+      const sec = document.getElementById("m-" + it.mod); if (!sec) return;
+      const h = Array.from(sec.querySelectorAll("h2, h3")).find(x => x.textContent.replace(/\s+/g, " ").trim() === it.title); if (!h) return;
+      const card = h.closest(".card") || h.parentElement;
+      let d = card.closest("details"); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
+      window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 12, behavior: "smooth" });
+      setTimeout(() => { const tb = document.querySelector(".topbar"), hb = tb ? Math.max(0, tb.getBoundingClientRect().bottom) : 0, ct = card.getBoundingClientRect().top; if (ct < hb + 8 || ct > innerHeight * 0.5) window.scrollBy({ top: ct - hb - 12, behavior: "smooth" }); }, 650);
+      card.classList.remove("find-flash"); void card.offsetWidth; card.classList.add("find-flash");
+      const f = matchMedia("(hover: hover)").matches && card.querySelector("input, select, button"); if (f) setTimeout(() => { try { f.focus({ preventScroll: true }); } catch (_) {} }, 700);
+    }, 380);
+  }
+  function open() { build(); ov.classList.add("open"); inp.value = ""; render(); setTimeout(() => inp.focus(), 20); document.body.style.overflow = "hidden"; }
+  function close() { ov.classList.remove("open"); document.body.style.overflow = ""; }
+  document.getElementById("findBtn").addEventListener("click", open);
+  document.getElementById("findClose").addEventListener("click", close);
+  ov.addEventListener("click", e => { if (e.target === ov) close(); const li = e.target.closest("li[data-i]"); if (li) go(shown[+li.dataset.i]); });
+  inp.addEventListener("input", render);
+  inp.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { sel = Math.min(shown.length - 1, sel + 1); mark(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); mark(); e.preventDefault(); }
+    else if (e.key === "Enter") { if (shown[sel]) go(shown[sel]); e.preventDefault(); }
+    else if (e.key === "Escape") close();
+  });
+  document.addEventListener("keydown", e => {
+    const t = e.target, typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+    if ((e.key === "/" && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) { e.preventDefault(); open(); }
+    else if (e.key === "Escape" && ov.classList.contains("open")) close();
+  });
+})();
+</script>
 <script src="install.js?v=3" defer data-name="ICUCalc" data-delay="20000" data-accent="#22d3ee" data-on="#001018" data-icon="icons/icon-192.png" data-offline="1" data-theme="dark"></script>
 </body>
 </html>
