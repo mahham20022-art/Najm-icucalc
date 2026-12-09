@@ -634,22 +634,21 @@
   }
 
   /* ─────────── Find (search every calculator, score and bundle) ─────────── */
-  .find-btn {
-    margin-left: auto;
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px 6px 10px;
-    background: rgba(56,189,248,.08);
-    border: 1px solid rgba(56,189,248,.3);
-    border-radius: var(--r-pill);
-    color: var(--brand-3);
-    font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
-    cursor: pointer; transition: background .15s, border-color .15s, transform .12s;
+  .find-bar {
+    display: flex; align-items: center; gap: 10px;
+    width: calc(100% - 24px); max-width: 1176px; margin: 12px auto 4px;
+    padding: 12px 14px; min-height: 48px;
+    background: rgba(56,189,248,.06);
+    border: 1px solid rgba(56,189,248,.28);
+    border-radius: 14px;
+    color: #8aa0b6; font-size: 15px; text-align: left; cursor: text;
+    transition: background .15s, border-color .15s;
   }
-  .find-btn svg { width: 14px; height: 14px; }
-  .find-btn:hover { background: rgba(56,189,248,.16); border-color: var(--brand); }
-  .find-btn:active { transform: scale(0.96); }
-  .find-btn + .assistant-btn { margin-left: 8px; }
-  @media (max-width: 480px) { .find-btn span { display: none; } .find-btn { padding: 8px 9px; } }
+  .find-bar svg { width: 18px; height: 18px; color: var(--brand); flex: none; }
+  .find-bar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .find-bar kbd { flex: none; font: 700 11px ui-monospace, monospace; color: #6f86a0; border: 1px solid rgba(255,255,255,.14); border-radius: 6px; padding: 2px 7px; }
+  @media (hover: none) { .find-bar kbd { display: none; } }
+  .find-bar:hover { background: rgba(56,189,248,.11); border-color: var(--brand); }
   .find-overlay { position: fixed; inset: 0; z-index: 210; background: rgba(3,8,15,.72); backdrop-filter: blur(6px); display: none; padding: max(12px, env(safe-area-inset-top)) 12px 12px; }
   .find-overlay.open { display: block; }
   .find-box { max-width: 620px; margin: 6vh auto 0; background: #0b1624; border: 1px solid rgba(56,189,248,.3); border-radius: 18px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.8), 0 0 40px -18px rgba(34,211,238,.5); overflow: hidden; }
@@ -1774,10 +1773,6 @@
           <small>ICU / CCU</small>
         </div>
       </div>
-      <button class="find-btn" type="button" id="findBtn" aria-label="Find a score, calculator or drug" title="Find (press /)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <span>Find</span>
-      </button>
       <button class="assistant-btn" type="button" id="assistantBtn" aria-label="Open Smart Assistant" title="Ask an AI about this patient">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.3 5.2 5.7.5-4.3 3.8 1.3 5.6L12 14.3l-5 2.8 1.3-5.6L4 7.7l5.7-.5L12 2Z"/></svg>
         <span>Smart Assistant</span>
@@ -1901,6 +1896,11 @@
   </div>
 
   <main>
+    <button class="find-bar" type="button" id="findBtn" aria-label="Find a score, calculator, antidote or drug">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search scores, drugs, antidotes…</span>
+      <kbd>/</kbd>
+    </button>
     <div class="recent-row" id="recentRow" hidden aria-label="Recently used"></div>
 
     <!-- INFUSIONS -->
@@ -3256,7 +3256,7 @@
         <h3>Changelog</h3>
         <h4>1.8.2 <span>· 9 December 2026</span></h4>
         <ul>
-          <li><b>Find:</b> one search across every tab. Tap Find (or press / on a keyboard), type part of any name: a score (“has bled”, “nihss”), a calculator or a single result (“anion gap”, “a–a gradient”), a bundle (“dka”), an antidote or a drug (“naloxone”, “noradrenaline”). It opens the right tab and takes you straight to that card. Common alternative names work too (noradrenaline, adrenaline, frusemide, GTN, CrCl). When nothing fits, it can pass the word to the drug, antibiotic and antidote searches. No doses or formulas changed.</li>
+          <li><b>Find:</b> one search across every tab. Tap the search bar above each tab (or press / on a keyboard), type part of any name: a score (“has bled”, “nihss”), a calculator or a single result (“anion gap”, “a–a gradient”), a bundle (“dka”), an antidote or a drug (“naloxone”, “noradrenaline”). It opens the right tab and takes you straight to that card. Common alternative names work too (noradrenaline, adrenaline, frusemide, GTN, CrCl). When nothing fits, it can pass the word to the drug, antibiotic and antidote searches. No doses or formulas changed.</li>
         </ul>
         <h4>1.8.1 <span>· 8 December 2026</span></h4>
         <ul>
