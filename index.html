@@ -3256,7 +3256,7 @@
         <h3>Changelog</h3>
         <h4>1.8.2 <span>· 9 December 2026</span></h4>
         <ul>
-          <li><b>Find:</b> one search across every tab. Tap Find (or press / on a keyboard), type part of a name such as “has bled”, “nihss” or “osmolality”, and it opens the right tab and takes you straight to that card. It can also pass the word to the drug, antibiotic and antidote searches. No doses or formulas changed.</li>
+          <li><b>Find:</b> one search across every tab. Tap Find (or press / on a keyboard), type part of any name: a score (“has bled”, “nihss”), a calculator or a single result (“anion gap”, “a–a gradient”), a bundle (“dka”), an antidote or a drug (“naloxone”, “noradrenaline”). It opens the right tab and takes you straight to that card. Common alternative names work too (noradrenaline, adrenaline, frusemide, GTN, CrCl). When nothing fits, it can pass the word to the drug, antibiotic and antidote searches. No doses or formulas changed.</li>
         </ul>
         <h4>1.8.1 <span>· 8 December 2026</span></h4>
         <ul>
@@ -6960,12 +6960,22 @@ document.addEventListener("click", function (e) {
         const title = h.textContent.replace(/\s+/g, " ").trim(); if (!title || title.length > 80) return;
         const key = mod + "|" + title; if (seen.has(key)) return; seen.add(key);
         const card = h.closest(".card") || h.parentElement;
-        const subEl = card && card.querySelector(".sub");
+        const subEl = h.tagName === "H2" ? h.nextElementSibling : card && card.querySelector(".sub");
         const sub = subEl ? subEl.textContent.replace(/\s+/g, " ").trim() : "";
         items.push({ title, mod, sub, n: norm(title), ns: norm(sub) });
       });
+      /* named results inside cards (Anion gap, A–a gradient, IBW…) so a value can be found by its own name */
+      sec.querySelectorAll(".row .k").forEach(k => {
+        const title = k.textContent.replace(/\s+/g, " ").trim(), nt = norm(title);
+        if (!title || nt.length < 3 || title.length > 50 || /^(total|score|result|interpretation|verdict|class|risk)$/.test(nt)) return;
+        const card = k.closest(".card"), h = card && card.querySelector("h2, h3"); if (!h) return;
+        const parent = h.textContent.replace(/\s+/g, " ").trim(), key = mod + "|" + parent + "|" + nt; if (seen.has(key)) return; seen.add(key);
+        items.push({ title, mod, sub: "in " + parent, n: nt, row: true, parent });
+      });
     });
   }
+  const SYN = { noradrenaline: "norepinephrine", adrenaline: "epinephrine", acetaminophen: "paracetamol", frusemide: "furosemide", lignocaine: "lidocaine", salbutamol: "albuterol", gtn: "nitroglycerin", crcl: "creatinine clearance", gfr: "creatinine clearance", cockcroft: "creatinine clearance", ag: "anion gap", pbw: "tidal volume", ibw: "tidal volume", pf: "oxygenation", "p f": "oxygenation", mtp: "massive transfusion", k: "potassium", na: "sodium", ca: "calcium", hhs: "dka", sah: "hunt hess", af: "cha2ds2", pe: "wells", rsbi: "weaning", vasopressor: "norepi", tpa: "thrombolysis", alteplase: "thrombolysis", tenecteplase: "thrombolysis", ards: "ards", delirium: "cam icu", sedation: "rass", coma: "gcs", stroke: "nihss", pneumonia: "curb", endocarditis: "duke" };
+  function best(it, q) { const qs = [q]; if (SYN[q]) qs.push(SYN[q]); return Math.max(...qs.map(x => { const xc = x.replace(/ /g, ""); return score(it, x, xc, x.split(" ").filter(Boolean)); })); }
   function score(it, q, qc, toks) {
     const t = it.n, tc = t.replace(/ /g, "");
     if (tc === qc) return 100;
@@ -6980,9 +6990,10 @@ document.addEventListener("click", function (e) {
   function render() {
     const q = norm(inp.value), qc = q.replace(/ /g, ""), toks = q.split(" ").filter(Boolean);
     if (!q) { shown = []; list.innerHTML = '<li class="find-empty" aria-disabled="true">Start typing: a score, a calculator, a bundle or a drug.</li>'; return; }
-    shown = items.map(it => ({ it, s: score(it, q, qc, toks) - (it.tab ? 5 : 0) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 8).map(x => x.it);
-    const raw = inp.value.trim(), best = shown.length ? score(shown[0], q, qc, toks) : 0;
-    if (best < 85) [["infusions", "drugSearch", "drugs"], ["antibiotics", "abxSearch", "antibiotics"], ["antidotes", "antSearch", "antidotes"]].forEach(([mod, id, what]) => {
+    const minS = qc.length < 3 ? 55 : 0;
+    shown = items.map(it => ({ it, s: best(it, q) - (it.tab ? 5 : 0) - (it.row ? 8 : 0) })).filter(x => x.s > minS).sort((a, b) => b.s - a.s).slice(0, 8).map(x => x.it);
+    const raw = inp.value.trim(), top = shown.length ? best(shown[0], q) : 0;
+    if (top < 85) [["infusions", "drugSearch", "drugs"], ["antibiotics", "abxSearch", "antibiotics"], ["antidotes", "antSearch", "antidotes"]].forEach(([mod, id, what]) => {
       if (document.getElementById(id)) shown.push({ title: "Search " + what + " for “" + raw + "”", mod, fill: id, fx: true });
     });
     sel = 0;
@@ -6998,7 +7009,8 @@ document.addEventListener("click", function (e) {
     if (it.tab) return;
     setTimeout(() => {
       const sec = document.getElementById("m-" + it.mod); if (!sec) return;
-      const h = Array.from(sec.querySelectorAll("h2, h3")).find(x => x.textContent.replace(/\s+/g, " ").trim() === it.title); if (!h) return;
+      const want = it.row ? it.parent : it.title;
+      const h = Array.from(sec.querySelectorAll("h2, h3")).find(x => x.textContent.replace(/\s+/g, " ").trim() === want); if (!h) return;
       const card = h.closest(".card") || h.parentElement;
       let d = card.closest("details"); while (d) { d.open = true; d = d.parentElement && d.parentElement.closest("details"); }
       window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 12, behavior: "smooth" });
