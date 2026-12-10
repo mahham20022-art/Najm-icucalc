@@ -6973,8 +6973,11 @@ document.addEventListener("click", function (e) {
         items.push({ title, mod, sub: "in " + parent, n: nt, row: true, parent });
       });
     });
+    /* intubation drugs live in both RSI and Toxicology: keep the RSI copy */
+    const rsiT = new Set(items.filter(i => i.mod === "rsi" && !i.tab && !i.row).map(i => i.n));
+    items = items.filter(i => !(i.mod === "antidotes" && rsiT.has(i.n)));
   }
-  const SYN = { noradrenaline: "norepinephrine", adrenaline: "epinephrine", acetaminophen: "paracetamol", frusemide: "furosemide", lignocaine: "lidocaine", salbutamol: "albuterol", gtn: "nitroglycerin", crcl: "creatinine clearance", gfr: "creatinine clearance", cockcroft: "creatinine clearance", ag: "anion gap", pbw: "tidal volume", ibw: "tidal volume", pf: "oxygenation", "p f": "oxygenation", mtp: "massive transfusion", k: "potassium", na: "sodium", ca: "calcium", hhs: "dka", sah: "hunt hess", af: "cha2ds2", pe: "wells", rsbi: "weaning", vasopressor: "norepi", tpa: "thrombolysis", alteplase: "thrombolysis", tenecteplase: "thrombolysis", ards: "ards", delirium: "cam icu", sedation: "rass", coma: "gcs", stroke: "nihss", pneumonia: "curb", endocarditis: "duke" };
+  const SYN = { noradrenaline: "norepinephrine", adrenaline: "epinephrine", acetaminophen: "paracetamol", frusemide: "furosemide", lignocaine: "lidocaine", salbutamol: "albuterol", gtn: "nitroglycerin", crcl: "creatinine clearance", gfr: "creatinine clearance", cockcroft: "creatinine clearance", ag: "anion gap", pbw: "tidal volume", ibw: "tidal volume", pf: "oxygenation", "p f": "oxygenation", mtp: "massive transfusion", k: "potassium", na: "sodium", ca: "calcium", hhs: "dka", sah: "hunt hess", af: "cha2ds2", pe: "wells", rsbi: "weaning", vasopressor: "norepi", tpa: "thrombolysis", alteplase: "thrombolysis", tenecteplase: "thrombolysis", ards: "ards", delirium: "cam icu", sedation: "rass", coma: "gcs", stroke: "nihss", pneumonia: "curb", endocarditis: "duke", intubation: "rsi", intubate: "rsi", "rsi drugs": "rsi", "induction agent": "induction", relaxant: "paralytic", "muscle relaxant": "paralytic", sux: "succinylcholine", suxamethonium: "succinylcholine", roc: "rocuronium", sch: "succinylcholine" };
   function best(it, q) { const qs = [q]; if (SYN[q]) qs.push(SYN[q]); return Math.max(...qs.map(x => { const xc = x.replace(/ /g, ""); return score(it, x, xc, x.split(" ").filter(Boolean)); })); }
   function score(it, q, qc, toks) {
     const t = it.n, tc = t.replace(/ /g, "");
