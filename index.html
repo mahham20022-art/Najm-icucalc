@@ -666,6 +666,13 @@
   .find-list .fx .ft { font-weight: 600; color: #b9cadb; }
   .find-empty { padding: 16px 14px; color: #8aa0b6; font-size: 14px; }
   .find-hint { padding: 8px 14px 10px; color: #5f7489; font-size: 11.5px; border-top: 1px solid rgba(56,189,248,.1); }
+  .fl-wrap { overflow-x: auto; margin: 10px 0 6px; -webkit-overflow-scrolling: touch; }
+  .fl-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 440px; }
+  .fl-table th { text-align: right; font-weight: 700; color: #8aa0b6; padding: 6px 6px; border-bottom: 1px solid rgba(56,189,248,.2); white-space: nowrap; }
+  .fl-table th:first-child, .fl-table td:first-child { text-align: left; }
+  .fl-table td { text-align: right; padding: 7px 6px; border-bottom: 1px solid rgba(255,255,255,.05); color: #dbe7f3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fl-table tr.sel td { background: rgba(34,211,238,.1); }
+  .fl-table td.up { color: #fbbf24; font-weight: 700; } .fl-table td.dn { color: #38bdf8; font-weight: 700; }
   .pdp .row { flex-direction: column; align-items: stretch; gap: 4px; }
   .pdp .row .k { font-weight: 700; color: var(--brand-3); }
   .pdp .row .v { font-family: inherit; font-weight: 500; text-align: left; white-space: normal; line-height: 1.5; color: #dbe7f3; }
@@ -1987,6 +1994,32 @@
         </div>
 
         <div class="card">
+          <h3>Echo Haemodynamics (LVOT VTI · CO · SVR)</h3>
+          <div class="sub">Stroke volume from the LVOT: SV = π × (LVOT ⌀ / 2)² × VTI. CO = SV × HR; CI and SVI use BSA from the patient bar. SVR = 80 × (MAP − CVP) / CO. MAP comes from the Blood Pressure card unless you override it.</div>
+          <div class="grid-in">
+            <div class="field"><label>LVOT diameter</label><div class="input"><input id="eh-lvot" type="number" inputmode="decimal" step="any" /><span class="unit">cm</span></div></div>
+            <div class="field"><label>LVOT VTI</label><div class="input"><input id="eh-vti" type="number" inputmode="decimal" step="any" /><span class="unit">cm</span></div></div>
+            <div class="field"><label>HR (blank = BP card)</label><div class="input"><input id="eh-hr" type="number" inputmode="decimal" step="any"/><span class="unit">bpm</span></div></div>
+            <div class="field"><label>MAP (blank = BP card)</label><div class="input"><input id="eh-map" type="number" inputmode="decimal" step="any"/><span class="unit">mmHg</span></div></div>
+            <div class="field"><label>CVP</label><div class="input"><input id="eh-cvp" type="number" inputmode="decimal" step="any" /><span class="unit">mmHg</span></div></div>
+            <div class="field"><label>VTI after test</label><div class="input"><input id="eh-vti2" type="number" inputmode="decimal" step="any" /><span class="unit">cm</span></div></div>
+          </div>
+          <div class="grid-in full">
+            <div class="field"><label>Test</label><div class="input"><select id="eh-test"><option value="plr">Passive leg raise</option><option value="bolus">Fluid bolus (≈ 250–500 mL)</option></select></div></div>
+          </div>
+          <div class="row"><span class="k">LVOT area</span><span class="v" id="eh-area">—</span></div>
+          <div class="row"><span class="k">Stroke volume (SVI)</span><span class="v" id="eh-sv">—</span></div>
+          <div class="row"><span class="k">Cardiac output</span><span class="v" id="eh-co">—</span></div>
+          <div class="row"><span class="k">Cardiac index</span><span class="v" id="eh-ci">—</span></div>
+          <div class="row"><span class="k">SVR (SVRI)</span><span class="v" id="eh-svr">—</span></div>
+          <div class="row"><span class="k">ΔVTI after test</span><span class="v" id="eh-dvti">—</span></div>
+          <div class="verdict" id="eh-verdict">Enter LVOT diameter and VTI.</div>
+          <div class="sub" style="margin-top:8px">Measure the LVOT in parasternal long axis, mid-systole, within 1 cm of the valve; VTI by pulsed-wave Doppler in apical 5-chamber at the same level, averaged over 3 beats (5 in AF). An error of 1 mm in the diameter changes the area by about 10%, so a change in VTI on the same patient is more reliable than the absolute CO. Reference ranges (adult, at rest): VTI about 18–22 cm · CI 2.5–4.0 L/min/m² · SVR 800–1200 dyn·s·cm⁻⁵.</div>
+          <div class="src">Sources: Quiñones MA et al. Recommendations for quantification of Doppler echocardiography (ASE). J Am Soc Echocardiogr 2002;15:167–84. Monnet X, Marik P, Teboul JL. Passive leg raising for predicting fluid responsiveness: a systematic review and meta-analysis. Intensive Care Med 2016;42:1935–47 (threshold: a rise in CO or its surrogates of more than 10%). Monnet X, Marik PE, Teboul JL. Prediction of fluid responsiveness: an update. Ann Intensive Care 2016;6:111. Hochman JS et al. (SHOCK trial) NEJM 1999;341:625–34 (CI &lt; 2.2 in cardiogenic shock).</div>
+          <div class="src rev">Added 14 Dec 2026 · awaiting clinical review. Check it against your unit's protocol.</div>
+        </div>
+
+        <div class="card">
           <h3>Cerebral Perfusion</h3>
           <div class="sub">CPP = MAP − ICP. Adults target ≥ 60 mmHg.</div>
           <div class="grid-in">
@@ -2249,6 +2282,26 @@
           <div class="row"><span class="k">Free water deficit</span><span class="v" id="fwd-out">—</span></div>
           <div class="verdict">Correct ≤ 10 mEq/L per 24 hr to avoid cerebral edema.</div>
           <div class="src">Source: Adrogué &amp; Madias, NEJM 2000</div>
+        </div>
+
+        <div class="card">
+          <h3>IV Fluids — Composition &amp; Effect on Na⁺</h3>
+          <div class="sub">What each common crystalloid contains, and how much one litre is expected to change serum sodium (Adrogué–Madias: ΔNa = (infusate Na + K − serum Na) ÷ (TBW + 1)). TBW = weight × 0.6 (men) / 0.5 (women); 0.5 / 0.45 if aged 65 or over. Uses weight, age and sex from the patient bar.</div>
+          <div class="grid-in">
+            <div class="field"><label>Serum Na⁺</label><div class="input"><input id="fl-na" type="number" inputmode="decimal" step="any" /><span class="unit">mmol/L</span></div></div>
+            <div class="field"><label>Wanted change / 24 h</label><div class="input"><input id="fl-tgt" type="number" inputmode="decimal" step="any" placeholder="8"/><span class="unit">mmol/L</span></div></div>
+          </div>
+          <div class="grid-in full">
+            <div class="field"><label>Fluid</label><div class="input"><select id="fl-fluid"><option value="ns">0.9% saline</option><option value="rl">Ringer's lactate</option><option value="hart">Hartmann's</option><option value="pl">Plasma-Lyte 148</option><option value="half">0.45% saline</option><option value="dex018">0.18% saline / 4% glucose</option><option value="d5">5% dextrose</option><option value="hts3">3% saline</option></select></div></div>
+          </div>
+          <div class="fl-wrap"><table class="fl-table"><thead><tr><th>Fluid</th><th>ΔNa / L</th><th>Na⁺</th><th>K⁺</th><th>Cl⁻</th><th>mOsm/L</th><th>Buffer</th></tr></thead><tbody id="fl-tbody"></tbody></table></div>
+          <div class="row"><span class="k">TBW</span><span class="v" id="fl-tbw">—</span></div>
+          <div class="row"><span class="k">Chosen fluid · ΔNa per litre</span><span class="v" id="fl-d">—</span></div>
+          <div class="row"><span class="k">Volume for the wanted change</span><span class="v" id="fl-vol">—</span></div>
+          <div class="verdict" id="fl-verdict">Enter serum Na⁺ (and weight, age, sex in the patient bar).</div>
+          <div class="sub" style="margin-top:8px"><b>Limits:</b> in hyponatraemia raise Na⁺ by no more than 10 mmol/L in the first 24 h and 8 mmol/L in each 24 h after (aim lower, ≤ 8 in 24 h, with high risk of osmotic demyelination: Na⁺ ≤ 105, alcohol use, malnutrition, hypokalaemia, liver disease). In chronic hypernatraemia lower it by no more than 10 mmol/L per 24 h. The formula ignores urine and other ongoing losses and is often wrong once a water diuresis starts: <b>recheck Na⁺ every 2–4 h</b> during active correction.<br><b>Choice of crystalloid:</b> in the large ICU trials (SMART, BaSICS, PLUS) balanced crystalloids and saline gave similar outcomes; pooled, balanced fluids may slightly lower mortality (RR 0.96, 95% CI 0.91–1.01). In traumatic brain injury use saline: balanced (hypotonic) fluids showed a harm signal in the BaSICS and PLUS subgroups. 5% dextrose acts as free water once the glucose is used.</div>
+          <div class="src">Sources: Adrogué HJ, Madias NE. Hyponatremia. NEJM 2000;342:1581–9 · Hypernatremia. NEJM 2000;342:1493–9. Spasovski G et al. Clinical practice guideline on hyponatraemia. Eur J Endocrinol 2014;170:G1–47. Verbalis JG et al. Hyponatremia treatment guidelines: expert panel recommendations. Am J Med 2013;126:S1–42. NICE CG174 Intravenous fluid therapy in adults: composition of commonly used crystalloids. Myburgh JA, Mythen MG. Resuscitation fluids. NEJM 2013;369:1243–51. Hammond NE et al. Balanced crystalloids versus saline in critically ill adults: a systematic review with meta-analysis. NEJM Evid 2022;1(2). Compositions differ slightly by manufacturer: check your bag.</div>
+          <div class="src rev">Added 14 Dec 2026 · awaiting clinical review. Check it against your unit's protocol.</div>
         </div>
 
         <div class="card">
@@ -3172,11 +3225,11 @@
             <li>Not a regulated medical device.</li>
           </ul></dd>
           <dt>Version</dt>
-          <dd>1.8.3 · last clinical review 8 December 2026.</dd>
+          <dd>1.8.4 · last clinical review 8 December 2026.</dd>
           <dt>Report a suspected error</dt>
           <dd>Say what you entered, what the app showed and what you expected, with a source if you have one. Leave out patient identifiers.</dd>
         </dl>
-        <a class="contact-mail" href="mailto:contact@thetract.org?subject=ICUCalc%20error%20report%20v1.8.3&amp;body=Calculator%20or%20tab%3A%0AValues%20entered%3A%0AResult%20shown%3A%0AWhat%20you%20expected%2C%20and%20the%20source%3A%0ADevice%20and%20browser%3A%0A%0A%28Please%20leave%20out%20patient%20identifiers.%29">
+        <a class="contact-mail" href="mailto:contact@thetract.org?subject=ICUCalc%20error%20report%20v1.8.4&amp;body=Calculator%20or%20tab%3A%0AValues%20entered%3A%0AResult%20shown%3A%0AWhat%20you%20expected%2C%20and%20the%20source%3A%0ADevice%20and%20browser%3A%0A%0A%28Please%20leave%20out%20patient%20identifiers.%29">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <span>Report an error · contact@thetract.org</span>
         </a>
@@ -3213,7 +3266,7 @@
         <div class="row"><span class="k">Learn more</span><span class="v"><a href="https://www.medmastery.com/?utm_source=litfl-appstore&amp;utm_medium=builder&amp;utm_campaign=najm-icucalc" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">Medmastery</a>, the clinical courses behind LITFL</span></div>
         <div class="row"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/dr-mohamed-najm-aldeen-aa6452135" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">linkedin.com/in/dr-mohamed-najm-aldeen</a></span></div>
         <div class="row"><span class="k">GitHub</span><span class="v"><a href="https://github.com/mahham20022-art" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">@mahham20022-art</a></span></div>
-        <div class="row"><span class="k">Version</span><span class="v">1.8.3</span></div>
+        <div class="row"><span class="k">Version</span><span class="v">1.8.4</span></div>
         <div class="row"><span class="k">Last reviewed</span><span class="v">8 Dec 2026</span></div>
       </div>
 
@@ -3271,6 +3324,11 @@
       <div class="card"><section class="tract-family" aria-label="More from The Tract" style="margin:28px auto 10px;max-width:760px;padding:0 16px;text-align:center;color:inherit"><p style="margin:0 0 14px;font:700 11px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.72">More from The Tract · free</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:14px 8px"><a href="https://learneeg.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://learneeg.thetract.org/icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Montage</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Learn to read EEG</span></a><a href="https://compass.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://compass.thetract.org/icons/Icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Seizure Compass</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Seizure or mimic?</span></a><a href="https://neuromaze.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://neuromaze.thetract.org/logo-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">NeuroMaze</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Neuroanatomy game</span></a><a href="https://med100.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://med100.thetract.org/icons/Icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Med100</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">100 days of medicine</span></a><a href="https://thermind.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://thermind.thetract.org/icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">THERMIND</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Fever after brain injury</span></a></div></section></div>
       <div class="card changelog" id="changelog">
         <h3>Changelog</h3>
+        <h4>1.8.4 <span>· 14 December 2026</span></h4>
+        <ul>
+          <li><b>New — Echo Haemodynamics</b> (Hemodynamics tab): LVOT diameter + VTI give stroke volume, cardiac output and index; with MAP and CVP, SVR and SVRI; VTI before and after a leg raise or bolus gives the change (> 10% after PLR, Monnet 2016). Awaiting clinical review.</li>
+          <li><b>New — IV Fluids: composition &amp; effect on Na⁺</b> (Electrolytes tab): Na, K, Cl, buffer and osmolarity of eight crystalloids, the expected change in serum Na per litre of each (Adrogué–Madias), and the volume for a chosen change within the safe limits. Awaiting clinical review.</li>
+        </ul>
         <h4>1.8.3 <span>· 10 December 2026</span></h4>
         <ul>
           <li><b>New card — push-dose pressors</b> (RSI tab): how to make and give push-dose epinephrine (10 mcg/mL; 5–20 mcg) and phenylephrine (100 mcg/mL; 50–200 mcg), with the safety points from Holden et al. (Ann Emerg Med 2018). Clinically reviewed 10 December 2026.</li>
@@ -3670,7 +3728,7 @@
   <footer>
     <div class="fine"><strong>Reference aid — not a medical device.</strong> Always verify against institutional protocols and drug labels.</div>
     <div style="margin-top:8px">Reference pages: <a href="/scores/" style="color:var(--brand-3)">Scores</a> · <a href="/antibiotics/" style="color:var(--brand-3)">Antibiotic dosing</a> · <a href="/calc/" style="color:var(--brand-3)">Calculators</a></div>
-    <div style="margin-top:8px">© <span id="year"></span> Najm ICUCalc v1.8.3 · last reviewed 8 Dec 2026 · Designed by Dr. Mohamed Najm · <a href="https://apps.litfl.com/najm-icucalc" target="_blank" rel="noopener" data-rev="footer" style="color:var(--brand-3)">★ Write a review</a></div>
+    <div style="margin-top:8px">© <span id="year"></span> Najm ICUCalc v1.8.4 · last reviewed 8 Dec 2026 · Designed by Dr. Mohamed Najm · <a href="https://apps.litfl.com/najm-icucalc" target="_blank" rel="noopener" data-rev="footer" style="color:var(--brand-3)">★ Write a review</a></div>
   </footer>
 </div>
 
@@ -6656,10 +6714,95 @@ function bindAssistant() {
    RUN + INIT
    ============================================================ */
 function safeRun(fn, name) { try { fn(); } catch (e) { console.error(`[najm] ${name} failed:`, e); } }
+
+/* ============================================================
+   ECHO HAEMODYNAMICS + IV FLUIDS (1.8.4)
+   ============================================================ */
+const FLUIDS = [
+  { id:"ns",     n:"0.9% saline",                na:154, k:0, cl:154, buf:"—",              osm:308 },
+  { id:"rl",     n:"Ringer's lactate",           na:130, k:4, cl:109, buf:"lactate 28",     osm:273 },
+  { id:"hart",   n:"Hartmann's",                 na:131, k:5, cl:111, buf:"lactate 29",     osm:279 },
+  { id:"pl",     n:"Plasma-Lyte 148",            na:140, k:5, cl:98,  buf:"acetate 27, gluconate 23", osm:294 },
+  { id:"half",   n:"0.45% saline",               na:77,  k:0, cl:77,  buf:"—",              osm:154 },
+  { id:"dex018", n:"0.18% saline / 4% glucose",  na:31,  k:0, cl:31,  buf:"—",              osm:284 },
+  { id:"d5",     n:"5% dextrose",                na:0,   k:0, cl:0,   buf:"—",              osm:252 },
+  { id:"hts3",   n:"3% saline",                  na:513, k:0, cl:513, buf:"—",              osm:1027 },
+];
+function runEcho() {
+  const out = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+  if (!document.getElementById("eh-sv")) return;
+  let d = num(state.inputs.eh_lvot); const vti = num(state.inputs.eh_vti), vti2 = num(state.inputs.eh_vti2);
+  if (d != null && d > 5) d = d / 10;            // typed in mm
+  const sbp = num(state.inputs.hd_sbp), dbp = num(state.inputs.hd_dbp);
+  const map = num(state.inputs.eh_map) != null ? num(state.inputs.eh_map) : (sbp != null && dbp != null ? (sbp + 2 * dbp) / 3 : null);
+  const hr = num(state.inputs.eh_hr) != null ? num(state.inputs.eh_hr) : num(state.inputs.hd_hr);
+  const cvp = num(state.inputs.eh_cvp), b = bsa();
+  const v = document.getElementById("eh-verdict"); v.classList.remove("ok","warn","bad");
+  const msgs = []; let cls = "ok";
+  const area = d ? Math.PI * Math.pow(d / 2, 2) : null;
+  const sv = area && vti ? area * vti : null;
+  const co = sv && hr ? sv * hr / 1000 : null;
+  const ci = co && b ? co / b : null;
+  const svr = co && map != null && cvp != null ? 80 * (map - cvp) / co : null;
+  out("eh-area", area ? fmt(area, 2) + " cm²" : "—");
+  out("eh-sv", sv ? fmt(sv, 0) + " mL" + (b ? " (" + fmt(sv / b, 0) + " mL/m²)" : "") : "—");
+  out("eh-co", co ? fmt(co, 1) + " L/min" : (sv ? "add heart rate" : "—"));
+  out("eh-ci", ci ? fmt(ci, 1) + " L/min/m²" : (co ? "add height + weight" : "—"));
+  out("eh-svr", svr ? fmt(svr, 0) + " dyn·s·cm⁻⁵" + (b ? " (" + fmt(svr * b, 0) + ")" : "") : (co ? "add MAP + CVP" : "—"));
+  const test = state.inputs.eh_test || "plr", thr = test === "bolus" ? 15 : 10;
+  let dv = null;
+  if (vti && vti2) { dv = (vti2 - vti) / vti * 100; out("eh-dvti", (dv >= 0 ? "+" : "") + fmt(dv, 0) + "%"); } else out("eh-dvti", "—");
+  if (d != null && (d < 1.4 || d > 3.0)) { msgs.push("LVOT diameter " + fmt(d, 1) + " cm is outside the usual adult range (about 1.8–2.4 cm): re-measure."); cls = "warn"; }
+  if (vti != null && vti < 18) msgs.push("VTI " + fmt(vti, 0) + " cm is below the usual resting range (about 18–22 cm): low stroke volume.");
+  if (ci != null && ci < 2.2) { msgs.push("CI < 2.2 L/min/m²: low output (the SHOCK-trial threshold for cardiogenic shock with hypotension)."); cls = "bad"; }
+  if (svr != null) {
+    if (svr < 800) { msgs.push("SVR < 800: low (vasodilatory pattern — sepsis, anaphylaxis, liver failure, drugs)."); if (cls === "ok") cls = "warn"; }
+    else if (svr > 1200) { msgs.push("SVR > 1200: high (vasoconstriction — low output, hypovolaemia, vasopressor excess)."); if (cls === "ok") cls = "warn"; }
+  }
+  if (dv != null) {
+    if (dv > thr) msgs.push("VTI rose " + fmt(dv, 0) + "% (> " + thr + "%) after the " + (test === "bolus" ? "bolus: fluid responsive." : "leg raise: likely fluid responsive. Responsiveness alone is not a reason to give fluid."));
+    else msgs.push("VTI rose " + fmt(dv, 0) + "% (≤ " + thr + "%): not fluid responsive by this test" + (test === "plr" ? " (the leg raise must start from semi-recumbent and the VTI be read at its peak, within 1 min)." : "."));
+  }
+  if (!sv) { v.textContent = "Enter LVOT diameter and VTI."; return; }
+  if (!msgs.length) msgs.push("Values within the usual resting ranges.");
+  v.classList.add(cls); v.innerHTML = msgs.map(m => "<div>• " + m + "</div>").join("");
+}
+function runFluids() {
+  const tb = document.getElementById("fl-tbody"); if (!tb) return;
+  const out = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+  const na = num(state.inputs.fl_na), w = num(state.patient.weight), age = num(state.patient.age), sex = state.patient.sex;
+  const sel = state.inputs.fl_fluid || "ns";
+  const tbw = w && sex ? w * (age != null && age >= 65 ? (sex === "M" ? 0.5 : 0.45) : (sex === "M" ? 0.6 : 0.5)) : null;
+  const dNa = f => (na != null && tbw) ? (f.na + f.k - na) / (tbw + 1) : null;
+  tb.innerHTML = FLUIDS.map(f => { const d = dNa(f);
+    return '<tr class="' + (f.id === sel ? "sel" : "") + '"><td>' + f.n + "</td><td class=\"" + (d == null ? "" : d > 0.05 ? "up" : d < -0.05 ? "dn" : "") + "\">" + (d == null ? "—" : (d > 0 ? "+" : "") + fmt(d, 1)) + "</td><td>" + f.na + "</td><td>" + (f.k || "—") + "</td><td>" + (f.cl || "—") + "</td><td>" + f.osm + "</td><td>" + f.buf + "</td></tr>"; }).join("");
+  out("fl-tbw", tbw ? fmt(tbw, 1) + " L" : "add weight + sex");
+  const f = FLUIDS.find(x => x.id === sel), d = f ? dNa(f) : null;
+  out("fl-d", d == null ? "—" : (d > 0 ? "+" : "") + fmt(d, 1) + " mmol/L per 1 L of " + f.n);
+  const v = document.getElementById("fl-verdict"); v.classList.remove("ok","warn","bad");
+  if (na == null || !tbw) { out("fl-vol", "—"); v.textContent = "Enter serum Na⁺ (and weight, age, sex in the patient bar)."; return; }
+  const want = num(state.inputs.fl_tgt) != null ? Math.abs(num(state.inputs.fl_tgt)) : 8;
+  const dir = na < 135 ? 1 : na > 145 ? -1 : 0;
+  const msgs = []; let cls = "ok";
+  if (dir === 0) { out("fl-vol", "—"); msgs.push("Na⁺ " + fmt(na, 0) + " is in the normal range: the table shows how each fluid would move it."); }
+  else if (d == null || Math.sign(d) !== dir || Math.abs(d) < 0.05) { out("fl-vol", "—"); msgs.push(f.n + " moves Na⁺ the wrong way (or not at all) at this level: " + (dir > 0 ? "it will not correct hyponatraemia." : "it will not correct hypernatraemia.")); cls = "bad"; }
+  else {
+    const vol = want / Math.abs(d);
+    out("fl-vol", fmt(vol, 1) + " L for " + (dir > 0 ? "+" : "−") + fmt(want, 0) + " mmol/L (≈ " + fmt(vol * 1000 / 24, 0) + " mL/h over 24 h, before losses)");
+    if (want > 10) { msgs.push("Wanted change > 10 mmol/L in 24 h exceeds the safe limit."); cls = "bad"; }
+    if (dir > 0 && na <= 105) { msgs.push("Na⁺ ≤ 105: high osmotic-demyelination risk, aim ≤ 8 mmol/L in 24 h."); cls = cls === "bad" ? "bad" : "warn"; }
+    if (dir > 0 && ["ns","rl","hart","pl"].includes(f.id)) { msgs.push("Isotonic fluid raises Na⁺ only when the patient is hypovolaemic. In SIADH it can lower Na⁺ further (the kidney keeps the water and excretes the salt): check volume status and urine osmolality first."); cls = cls === "bad" ? "bad" : "warn"; }
+    if (f.id === "hts3") { msgs.push("3% saline for severe symptoms: 150 mL over 20 min, repeat up to twice while checking Na⁺ (ESE 2014); the volume above is not a bolus plan."); cls = cls === "bad" ? "bad" : "warn"; }
+    msgs.push("Estimate only: ignores urine and other losses. Recheck Na⁺ every 2–4 h.");
+  }
+  v.classList.add(cls); v.innerHTML = msgs.map(m => "<div>• " + m + "</div>").join("");
+}
 function runAll() {
   safeRun(renderDerived,    "renderDerived");
   safeRun(renderInfusions,  "renderInfusions");
   safeRun(runHemo,          "runHemo");
+  safeRun(runEcho,          "runEcho");
+  safeRun(runFluids,        "runFluids");
   safeRun(runVent,          "runVent");
   safeRun(runABG,           "runABG");
   safeRun(runLytes,         "runLytes");
@@ -6675,6 +6818,8 @@ function runAll() {
 // Shared with rehydrateUI() (see the PATIENTS section), which re-populates
 // these same fields from state when switching the active patient.
 const ALL_INPUT_IDS = ["hd-sbp","hd-dbp","hd-hr","cpp-icp","cpp-map",
+   "eh-lvot","eh-vti","eh-hr","eh-map","eh-cvp","eh-vti2","eh-test",
+   "fl-na","fl-tgt","fl-fluid",
    "ne-norepi","ne-epi","ne-phenyl","ne-dop","ne-vaso",
    "qt-qt","qt-hr",
    "v-pao2","v-spo2","v-fio2","v-pplat","v-peep","v-tv",
@@ -6999,7 +7144,7 @@ document.addEventListener("click", function (e) {
     const rsiT = new Set(items.filter(i => i.mod === "rsi" && !i.tab && !i.row).map(i => i.n));
     items = items.filter(i => !(i.mod === "antidotes" && rsiT.has(i.n)));
   }
-  const SYN = { noradrenaline: "norepinephrine", adrenaline: "epinephrine", acetaminophen: "paracetamol", frusemide: "furosemide", lignocaine: "lidocaine", salbutamol: "albuterol", gtn: "nitroglycerin", crcl: "creatinine clearance", gfr: "creatinine clearance", cockcroft: "creatinine clearance", ag: "anion gap", pbw: "tidal volume", ibw: "tidal volume", pf: "oxygenation", "p f": "oxygenation", mtp: "massive transfusion", k: "potassium", na: "sodium", ca: "calcium", hhs: "dka", sah: "hunt hess", af: "cha2ds2", pe: "wells", rsbi: "weaning", vasopressor: "norepi", tpa: "thrombolysis", alteplase: "thrombolysis", tenecteplase: "thrombolysis", ards: "ards", delirium: "cam icu", sedation: "rass", coma: "gcs", stroke: "nihss", pneumonia: "curb", endocarditis: "duke", "push dose": "push-dose pressors", pdp: "push-dose pressors", "neo stick": "push-dose pressors", phenylephrine: "push-dose pressors", "peri intubation hypotension": "push-dose pressors", intubation: "rsi", intubate: "rsi", "rsi drugs": "rsi", "induction agent": "induction", relaxant: "paralytic", "muscle relaxant": "paralytic", sux: "succinylcholine", suxamethonium: "succinylcholine", roc: "rocuronium", sch: "succinylcholine" };
+  const SYN = { noradrenaline: "norepinephrine", adrenaline: "epinephrine", acetaminophen: "paracetamol", frusemide: "furosemide", lignocaine: "lidocaine", salbutamol: "albuterol", gtn: "nitroglycerin", crcl: "creatinine clearance", gfr: "creatinine clearance", cockcroft: "creatinine clearance", ag: "anion gap", pbw: "tidal volume", ibw: "tidal volume", pf: "oxygenation", "p f": "oxygenation", mtp: "massive transfusion", k: "potassium", na: "sodium", ca: "calcium", hhs: "dka", sah: "hunt hess", af: "cha2ds2", pe: "wells", rsbi: "weaning", vasopressor: "norepi", tpa: "thrombolysis", alteplase: "thrombolysis", tenecteplase: "thrombolysis", ards: "ards", delirium: "cam icu", sedation: "rass", coma: "gcs", stroke: "nihss", pneumonia: "curb", endocarditis: "duke", vti: "echo haemodynamics", lvot: "echo haemodynamics", "cardiac output": "echo haemodynamics", svr: "echo haemodynamics", "stroke volume": "echo haemodynamics", plr: "echo haemodynamics", "fluid responsiveness": "echo haemodynamics", "passive leg": "echo haemodynamics", fluids: "iv fluids", "fluid choice": "iv fluids", "ringer": "iv fluids", "plasma lyte": "iv fluids", "hyponatraemia": "iv fluids", hyponatremia: "iv fluids", hypernatraemia: "free water", hypernatremia: "free water", sodium: "iv fluids", "push dose": "push-dose pressors", pdp: "push-dose pressors", "neo stick": "push-dose pressors", phenylephrine: "push-dose pressors", "peri intubation hypotension": "push-dose pressors", intubation: "rsi", intubate: "rsi", "rsi drugs": "rsi", "induction agent": "induction", relaxant: "paralytic", "muscle relaxant": "paralytic", sux: "succinylcholine", suxamethonium: "succinylcholine", roc: "rocuronium", sch: "succinylcholine" };
   function best(it, q) { const qs = [q]; if (SYN[q]) qs.push(norm(SYN[q])); return Math.max(...qs.map(x => { const xc = x.replace(/ /g, ""); return score(it, x, xc, x.split(" ").filter(Boolean)); })); }
   function score(it, q, qc, toks) {
     const t = it.n, tc = t.replace(/ /g, "");
