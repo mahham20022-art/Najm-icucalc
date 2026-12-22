@@ -2955,7 +2955,7 @@
       </div>
       <div class="chips" id="antClassChips"></div>
       <div class="cards" id="antCards" aria-live="polite"></div>
-      <div class="module-src" style="margin-top:10px">Sources: Nelson LS et al. Goldfrank's Toxicologic Emergencies, 11th ed. McGraw-Hill, 2019. Current product labels (US FDA / EMA SmPC). Connolly SJ et al. ANNEXA-I. NEJM 2024;390:1745–55. Neal JM, Neal EJ, Weinberg GL. ASRA local anesthetic systemic toxicity checklist: 2020 version. Reg Anesth Pain Med 2021;46:81–2. St-Onge M et al. Crit Care Med 2017;45:e306–15. Chan BSH, Buckley NA. Clin Toxicol 2014;52:824–36. Thilen SR et al. ASA 2023. Anesthesiology 2023;138:13–41. Casey JD et al. RSI trial. NEJM 2026;394:1608–20. Doses are for adults unless stated; involve your poison centre.</div>
+      <div class="module-src" style="margin-top:10px">Sources: Nelson LS et al. Goldfrank's Toxicologic Emergencies, 11th ed. McGraw-Hill, 2019. Current product labels (US FDA / EMA SmPC). Connolly SJ et al. ANNEXA-I. NEJM 2024;390:1745–55. Neal JM, Neal EJ, Weinberg GL. ASRA local anesthetic systemic toxicity checklist: 2020 version. Reg Anesth Pain Med 2021;46:81–2. St-Onge M et al. Crit Care Med 2017;45:e306–15. Chan BSH, Buckley NA. Clin Toxicol 2014;52:824–36. Thilen SR et al. ASA 2023. Anesthesiology 2023;138:13–41. Casey JD et al. RSI trial. NEJM 2026;394:1608–20. Canadian Antidote Guide (Centre antipoison du Québec), insulin and fomepizole monographs, updated 2026. Putzu A et al. Optimal dose of succinylcholine for RSI. BMC Anesthesiol 2020;20:54. Doses are for adults unless stated; involve your poison centre.</div>
       <div class="module-src rev">Content reviewed 22 Dec 2026 against the sources above. Check it against your unit's protocol.</div>
 
       <h3 style="margin:24px 0 8px;color:var(--brand);font-size:16px">🐍 Envenomations</h3>
@@ -3341,6 +3341,7 @@
         <ul>
           <li>Clinical audit of Infusions, RSI and Toxicology against product labels, guidelines and trials. Infusions: phenylephrine 0.5–6 mcg/kg/min (label, shock); milrinone 0.375–0.75 with the label's renal rates; nitroprusside start 0.3 and the 10-minute limit at 10 mcg/kg/min; rocuronium infusion 4–16 (start 10–12).</li>
           <li>RSI: ketamine is no longer called first-line in shock (RSI trial, NEJM 2026: same mortality as etomidate, more cardiovascular collapse); neostigmine 0.03–0.07 mg/kg and only at minimal block (ASA 2023); sugammadex re-paralysis waiting times as on the label; rocuronium duration from the label.</li>
+          <li>Also: succinylcholine 1–2 mg/kg in both the drug card and the 7 P's (Putzu 2020); high-dose insulin titration and glucose/K⁺ targets from the Canadian Antidote Guide, replacing an unsourced "glucose > 300" rule; fomepizole start criteria from the same guide.</li>
           <li>Toxicology: CCB treatment follows the 2017 expert consensus (calcium, high-dose insulin and vasopressors together; glucagon not for CCB); ethylene glycol dialysis criteria from EXTRIP 2023; DigiFab doses and indications as on the label, with the titrated option; MDAC at ≥ 12.5 g/h; lipid emulsion bolus over 2–3 min; methylene blue 1 mg/kg, two doses at most; flumazenil and fomepizole-on-dialysis dosing as on the labels.</li>
         </ul>
         <h4>1.8.6 <span>· 22 December 2026</span></h4>
@@ -4593,8 +4594,8 @@ const ANTIDOTES = [
     notes: "Common side effect: vomiting (protect airway). Add HDIT + calcium in refractory shock." },
   { id: "hdit", name: "High-Dose Insulin (HDIT)", cls: "CCB / β-blocker antidote",
     toxin: "Refractory CCB or β-blocker toxicity",
-    dose: "1 U/kg regular insulin bolus + 25 g dextrose (unless glucose > 300), then insulin 1 U/kg/hr with dextrose to keep euglycaemia. Titrate up to 10 U/kg/hr only if there is no response to first-line therapy (St-Onge 2017 CCB consensus).",
-    notes: "Monitor K⁺ (may drop) + glucose q30min. Effect over 30–60 min. Vasopressors adjunctive." },
+    dose: "1 U/kg regular insulin IV over 1 min (with a dextrose bolus unless glucose is already high), then 1 U/kg/hr. No improvement after 30 min: increase by 0.5 U/kg/hr every 15 min, up to 10 U/kg/hr in refractory shock (St-Onge 2017; Canadian Antidote Guide 2026). Dextrose infusion to keep glucose > 5.5 mmol/L (100 mg/dL).",
+    notes: "Glucose q30 min; K⁺ q2h, keep it around 3.0 mmol/L (Canadian Antidote Guide). Effect over 30–60 min. Give alongside calcium and vasopressors, not after them (St-Onge 2017)." },
   { id: "cagluconate", name: "Calcium (gluconate / chloride)", cls: "CCB antidote / hyperK+",
     toxin: "CCB overdose, hyperkalemia (ECG changes), hypocalcemia",
     dose: "Hyperkalaemia / hypocalcaemia: Ca gluconate 10% 30 mL IV over 10 min (peripheral) or Ca chloride 10% 10 mL over 10 min (central only — vesicant). CCB overdose: gluconate 10% 30–60 mL (3–6 g) or chloride 10% 10–20 mL (1–2 g) q10–20 min, or an infusion of gluconate 0.6–1.2 mL/kg/hr or chloride 0.2–0.4 mL/kg/hr (St-Onge 2017).",
@@ -4626,7 +4627,7 @@ const ANTIDOTES = [
   { id: "fomepizole", name: "Fomepizole", cls: "Toxic alcohol antidote",
     toxin: "Methanol / ethylene glycol poisoning",
     dose: "15 mg/kg IV load over 30 min → 10 mg/kg q12h × 4 doses → 15 mg/kg q12h until levels < 20 mg/dL and pH normal.",
-    notes: "During haemodialysis dose every 4 h (label: at the start of HD give the next dose if ≥ 6 h since the last; at the end give half or a full dose by the time since the last), or infuse 1–1.5 mg/kg/hr. Start empirically if osmolar gap > 10." },
+    notes: "During haemodialysis dose every 4 h (label: at the start of HD give the next dose if ≥ 6 h since the last; at the end give half or a full dose by the time since the last), or infuse 1–1.5 mg/kg/hr. Indications: methanol ≥ 6 mmol/L (19 mg/dL) or ethylene glycol ≥ 3 mmol/L (19 mg/dL); pending levels, metabolic acidosis with an unexplained osmolar gap > 10, or a history or signs suggesting exposure (Canadian Antidote Guide 2026)." },
   { id: "hydroxocobalamin", name: "Hydroxocobalamin (Cyanokit)", cls: "Cyanide antidote",
     toxin: "Cyanide poisoning (smoke inhalation, sodium nitroprusside)",
     dose: "5 g IV over 15 min. Repeat 5 g PRN (max 10 g).",
@@ -4692,7 +4693,7 @@ const ANTIDOTES = [
   { id: "sux", name: "Succinylcholine", cls: "RSI paralytic (depolarizing)",
     toxin: "RSI paralysis when short duration required",
     dose: "1–2 mg/kg IV (adult 100 mg standard). IM 3–4 mg/kg if no IV.",
-    notes: "Fastest onset (30–60 s), 5–10 min duration. AVOID in hyperkalemia, burns > 24 h, denervation, malignant hyperthermia risk, muscular dystrophy. May cause bradycardia (esp children — pre-treat atropine)." },
+    notes: "1 mg/kg is the reference dose; 2 mg/kg gave excellent intubating conditions more often in one small trial (Putzu, BMC Anesthesiol 2020). Fastest onset (30–60 s), 5–10 min duration. AVOID in hyperkalemia, burns > 24 h, denervation, malignant hyperthermia risk, muscular dystrophy. May cause bradycardia (esp children — pre-treat atropine)." },
   { id: "roc", name: "Rocuronium (RSI)", cls: "RSI paralytic (non-depolarizing)",
     toxin: "RSI paralysis — reversible with sugammadex",
     dose: "1.2 mg/kg IV bolus for RSI (0.6 mg/kg for standard intubation).",
@@ -4746,7 +4747,7 @@ const RSI_PROTOCOL = [
   { p: "3. Pre-treatment (optional, situational)",
     body: "<b>Fentanyl 3 mcg/kg IV</b> 3 min pre-intubation — CHD, aortic dissection, high ICP.<br><b>Lidocaine 1.5 mg/kg IV</b> — controversial for raised ICP.<br><b>Atropine 0.02 mg/kg IV</b> — infants; repeat sux; bradycardia risk." },
   { p: "4. Paralysis with induction",
-    body: "No induction agent is preferred over another by the SCCM guideline; choose for the haemodynamics and reduce the dose in shock. A neuromuscular blocker is strongly recommended.<br><b>Induction:</b> Etomidate 0.3 mg/kg (hemodynamic neutral) · Ketamine 1–2 mg/kg (bronchospasm; more peri-intubation cardiovascular collapse than etomidate in the RSI trial) · Propofol 1.5–2.5 mg/kg (stable) · Midazolam 0.1–0.3 mg/kg (fallback).<br><b>Paralytic:</b> Succinylcholine 1–1.5 mg/kg (fastest, no HyperK/burns/NMD) · Rocuronium 1.2 mg/kg (reversible with sugammadex 16 mg/kg)." },
+    body: "No induction agent is preferred over another by the SCCM guideline; choose for the haemodynamics and reduce the dose in shock. A neuromuscular blocker is strongly recommended.<br><b>Induction:</b> Etomidate 0.3 mg/kg (hemodynamic neutral) · Ketamine 1–2 mg/kg (bronchospasm; more peri-intubation cardiovascular collapse than etomidate in the RSI trial) · Propofol 1.5–2.5 mg/kg (stable) · Midazolam 0.1–0.3 mg/kg (fallback).<br><b>Paralytic:</b> Succinylcholine 1–2 mg/kg (fastest, no HyperK/burns/NMD) · Rocuronium 1.2 mg/kg (reversible with sugammadex 16 mg/kg)." },
   { p: "5. Positioning + Passage (intubation)",
     body: "Sniffing position (unless C-spine precautions). BURP if needed. Confirm tube passing cords. Wait for full paralysis (fasciculations stop for sux, 45–60 s for roc 1.2 mg/kg) before laryngoscopy." },
   { p: "6. Post-intubation care (Placement confirmation)",
