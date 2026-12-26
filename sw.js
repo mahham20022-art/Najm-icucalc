@@ -7,7 +7,7 @@
      ASSETS    = cache-first for icons/CSS/JS/manifest (stable)
      IMAGES    = cache-first with size cap for user-added images
 */
-const VERSION  = "v111"; // 1.8.7 clinical audit: infusions, RSI, toxicology
+const VERSION  = "v112"; // 1.8.8 moxifloxacin + QTc in ms or small squares
 const PRECACHE = `najm-precache-${VERSION}`;
 const RUNTIME  = `najm-runtime-${VERSION}`;
 const ASSETS   = `najm-assets-${VERSION}`;

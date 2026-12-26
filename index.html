@@ -1758,7 +1758,7 @@
       <h3 id="onbTrustTitle">Before you use it</h3>
       <p><b>For</b> ICU/CCU doctors, pharmacists and nurses who already know these drugs and scores. It does the arithmetic; the clinical decision stays with you.</p>
       <p><b>Not prospectively validated.</b> Decision support only. Check every result against your protocol and the drug label.</p>
-      <p>Version 1.8.7 · last reviewed 22 December 2026 · what you enter stays in this browser.</p>
+      <p>Version 1.8.8 · last reviewed 22 December 2026 · what you enter stays in this browser.</p>
       <button class="onb-link" type="button" id="onbEvidence">Evidence, limits and data handling</button>
     </div>
 
@@ -1979,14 +1979,20 @@
         <div class="card">
           <h3>QTc Calculator</h3>
           <div class="sub">Bazett · Fridericia · Framingham formulas. Verify before QT-prolonging drugs.</div>
-          <div class="grid-in">
-            <div class="field"><label>QT interval</label><div class="input"><input id="qt-qt" type="number" inputmode="numeric" /><span class="unit">ms</span></div></div>
-            <div class="field"><label>HR</label><div class="input"><input id="qt-hr" type="number" inputmode="numeric" /><span class="unit">bpm</span></div></div>
+          <div class="chips" id="qtUnitChips" role="group" aria-label="Unit for QT and RR" style="margin:2px 0 10px">
+            <button type="button" class="chip" data-qtu="ms" aria-pressed="true">ms</button>
+            <button type="button" class="chip" data-qtu="sq" aria-pressed="false">Small squares</button>
           </div>
+          <div class="grid-in three">
+            <div class="field"><label for="qt-qt">QT interval</label><div class="input"><input id="qt-qt" type="number" inputmode="decimal" step="any" /><span class="unit qt-u">ms</span></div></div>
+            <div class="field"><label for="qt-rr">RR interval</label><div class="input"><input id="qt-rr" type="number" inputmode="decimal" step="any" /><span class="unit qt-u">ms</span></div></div>
+            <div class="field"><label for="qt-hr">or HR</label><div class="input"><input id="qt-hr" type="number" inputmode="numeric" /><span class="unit">bpm</span></div></div>
+          </div>
+          <div class="row"><span class="k">Used (ms)</span><span class="v" id="qt-conv">—</span></div>
           <div class="row"><span class="k">Bazett QTc (QT/√RR)</span><span class="v" id="qt-baz">—</span></div>
           <div class="row"><span class="k">Fridericia QTc (QT/∛RR)</span><span class="v" id="qt-fri">—</span></div>
           <div class="row"><span class="k">Framingham QTc</span><span class="v" id="qt-fra">—</span></div>
-          <div class="verdict" id="qt-verdict">Enter QT (ms) + HR to compute. Fridericia preferred at HR &lt; 60 or &gt; 100.</div>
+          <div class="verdict" id="qt-verdict">Enter QT and either RR or HR. Small squares are read at 25 mm/s (1 small square = 40 ms). Fridericia preferred at HR &lt; 60 or &gt; 100.</div>
           <div class="src">Source: Bazett, Heart 1920 · Fridericia, Acta Med Scand 1920 · Sagie (Framingham), Am J Cardiol 1992</div>
         </div>
         <div class="card">
@@ -3237,11 +3243,11 @@
             <li>Not a regulated medical device.</li>
           </ul></dd>
           <dt>Version</dt>
-          <dd>1.8.7 · last clinical review 22 December 2026.</dd>
+          <dd>1.8.8 · last clinical review 22 December 2026.</dd>
           <dt>Report a suspected error</dt>
           <dd>Say what you entered, what the app showed and what you expected, with a source if you have one. Leave out patient identifiers.</dd>
         </dl>
-        <a class="contact-mail" href="mailto:contact@thetract.org?subject=ICUCalc%20error%20report%20v1.8.7&amp;body=Calculator%20or%20tab%3A%0AValues%20entered%3A%0AResult%20shown%3A%0AWhat%20you%20expected%2C%20and%20the%20source%3A%0ADevice%20and%20browser%3A%0A%0A%28Please%20leave%20out%20patient%20identifiers.%29">
+        <a class="contact-mail" href="mailto:contact@thetract.org?subject=ICUCalc%20error%20report%20v1.8.8&amp;body=Calculator%20or%20tab%3A%0AValues%20entered%3A%0AResult%20shown%3A%0AWhat%20you%20expected%2C%20and%20the%20source%3A%0ADevice%20and%20browser%3A%0A%0A%28Please%20leave%20out%20patient%20identifiers.%29">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <span>Report an error · contact@thetract.org</span>
         </a>
@@ -3279,7 +3285,7 @@
         <div class="row"><span class="k">Learn more</span><span class="v"><a href="https://www.medmastery.com/?utm_source=litfl-appstore&amp;utm_medium=builder&amp;utm_campaign=najm-icucalc" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">Medmastery</a>, the clinical courses behind LITFL</span></div>
         <div class="row"><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/in/dr-mohamed-najm-aldeen-aa6452135" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">linkedin.com/in/dr-mohamed-najm-aldeen</a></span></div>
         <div class="row"><span class="k">GitHub</span><span class="v"><a href="https://github.com/mahham20022-art" target="_blank" rel="noopener" style="color:var(--brand-3);text-decoration:none">@mahham20022-art</a></span></div>
-        <div class="row"><span class="k">Version</span><span class="v">1.8.7</span></div>
+        <div class="row"><span class="k">Version</span><span class="v">1.8.8</span></div>
         <div class="row"><span class="k">Last reviewed</span><span class="v">22 Dec 2026</span></div>
       </div>
 
@@ -3337,6 +3343,11 @@
       <div class="card"><section class="tract-family" aria-label="More from The Tract" style="margin:28px auto 10px;max-width:760px;padding:0 16px;text-align:center;color:inherit"><p style="margin:0 0 14px;font:700 11px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.72">More from The Tract · free</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:14px 8px"><a href="https://learneeg.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://learneeg.thetract.org/icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Montage</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Learn to read EEG</span></a><a href="https://compass.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://compass.thetract.org/icons/Icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Seizure Compass</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Seizure or mimic?</span></a><a href="https://neuromaze.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://neuromaze.thetract.org/logo-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">NeuroMaze</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Neuroanatomy game</span></a><a href="https://med100.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://med100.thetract.org/icons/Icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">Med100</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">100 days of medicine</span></a><a href="https://thermind.thetract.org/?utm_source=icucalc&amp;utm_medium=app&amp;utm_campaign=family" target="_blank" rel="noopener"  style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:inherit;padding:6px 2px"><img src="https://thermind.thetract.org/icon-192.png" width="52" height="52" alt="" loading="lazy" style="width:52px;height:52px;border-radius:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 16px rgba(0,0,0,.35)"><b style="font:650 13px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">THERMIND</b><span style="font:400 11.5px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;opacity:.66">Fever after brain injury</span></a></div></section></div>
       <div class="card changelog" id="changelog">
         <h3>Changelog</h3>
+        <h4>1.8.8 <span>· 26 December 2026</span></h4>
+        <ul>
+          <li>Antibiotics: <b>moxifloxacin</b> added — 400 mg IV/PO q24h, no renal adjustment (including haemodialysis and CAPD), indications, QT warning; also in the CRRT table (no adjustment). Source: Avelox US prescribing information (Bayer). Awaiting clinical review.</li>
+          <li>QTc: QT and RR can now be entered in <b>ms or ECG small squares</b> (toggle on the card; 25 mm/s paper, 1 small square = 40 ms). An RR field joins HR (RR is used when both are filled), the intervals actually used are shown in ms, switching units converts what is already typed, and implausible values prompt a unit check. Formulas unchanged.</li>
+        </ul>
         <h4>1.8.7 <span>· 22 December 2026</span></h4>
         <ul>
           <li>Clinical audit of Infusions, RSI and Toxicology against product labels, guidelines and trials. Infusions: phenylephrine 0.5–6 mcg/kg/min (label, shock); milrinone 0.375–0.75 with the label's renal rates; nitroprusside start 0.3 and the 10-minute limit at 10 mcg/kg/min; rocuronium infusion 4–16 (start 10–12).</li>
@@ -3757,7 +3768,7 @@
   <footer>
     <div class="fine"><strong>Reference aid — not a medical device.</strong> Always verify against institutional protocols and drug labels.</div>
     <div style="margin-top:8px">Reference pages: <a href="/scores/" style="color:var(--brand-3)">Scores</a> · <a href="/antibiotics/" style="color:var(--brand-3)">Antibiotic dosing</a> · <a href="/calc/" style="color:var(--brand-3)">Calculators</a></div>
-    <div style="margin-top:8px">© <span id="year"></span> Najm ICUCalc v1.8.7 · last reviewed 22 Dec 2026 · Designed by Dr. Mohamed Najm · <a href="https://apps.litfl.com/najm-icucalc" target="_blank" rel="noopener" data-rev="footer" style="color:var(--brand-3)">★ Write a review</a></div>
+    <div style="margin-top:8px">© <span id="year"></span> Najm ICUCalc v1.8.8 · last reviewed 22 Dec 2026 · Designed by Dr. Mohamed Najm · <a href="https://apps.litfl.com/najm-icucalc" target="_blank" rel="noopener" data-rev="footer" style="color:var(--brand-3)">★ Write a review</a></div>
   </footer>
 </div>
 
@@ -4406,6 +4417,11 @@ const ABX = [
     std: "400 mg IV q8–12h",
     crcl: [[50, 1e9, "400 mg q8–12h"], [30, 50, "400 mg q12h"], [0, 30, "400 mg q24h"]],
     ind: "Pseudomonas, complicated intra-abdominal (with metro)" },
+  { id: "moxi", name: "Moxifloxacin", cls: "Fluoroquinolone",
+    std: "400 mg IV/PO q24h (IV over 60 min)",
+    crcl: [[0, 1e9, "No renal adjustment (including haemodialysis and CAPD)"]],
+    ind: "CAP incl. atypicals, complicated skin and intra-abdominal infection",
+    notes: "No Pseudomonas cover; low urinary levels, not for UTI. Prolongs QT: avoid with known QT prolongation, uncorrected low K/Mg, or class IA/III antiarrhythmics; check the QTc first. Added 26 Dec 2026 · awaiting clinical review." },
   { id: "metro", name: "Metronidazole", cls: "Nitroimidazole",
     std: "500 mg IV q8h",
     crcl: [[0, 1e9, "No renal adjustment"]],
@@ -5268,6 +5284,7 @@ const CRRT_ABX = {
     rows: [
       { drug:"Ciprofloxacin",          base:"400 mg IV q 12 h",      profile:"clearedS" },
       { drug:"Levofloxacin",           base:"LD 500 – 750 mg → 250 mg IV q 24 h (Heintz 2009); higher in CVVHDF with TDM", profile:"clearedS" },
+      { drug:"Moxifloxacin",           base:"400 mg IV q 24 h",      profile:"fixed",    note:"No adjustment — mainly non-renal elimination, little CRRT clearance (Heintz 2009)." },
       { drug:"Linezolid",              base:"600 mg IV q 12 h",      profile:"fixed",    note:"No adjustment — minor CRRT clearance." },
       { drug:"Tedizolid",              base:"200 mg IV q 24 h",      profile:"fixed",    note:"No adjustment." },
       { drug:"Clindamycin",            base:"600 – 900 mg IV q 8 h",  profile:"protein",  note:"Highly protein-bound — no adjustment." },
@@ -5475,9 +5492,35 @@ function runHemo() {
     doseEl.innerHTML = `<div style="color:var(--muted);margin-bottom:6px"><em>${t.title}</em></div>${t.doseHtml(w)}`;
   }
   // ── QTc (Bazett + Fridericia + Framingham) ──
-  const qt = num(state.inputs.qt_qt), qhr = num(state.inputs.qt_hr);
+  // QT and RR may be typed in ms or in small squares (25 mm/s paper: 1 small square = 40 ms).
+  const qtSq = state.inputs.qt_unit === "sq";
+  document.querySelectorAll("#qtUnitChips .chip").forEach(b => {
+    const on = (b.dataset.qtu === "sq") === qtSq;
+    b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  document.querySelectorAll(".qt-u").forEach(e => { e.textContent = qtSq ? "sq" : "ms"; });
+  const toMs = v => (v == null ? null : qtSq ? v * 40 : v);
+  const qt = toMs(num(state.inputs.qt_qt));
+  const rrTyped = toMs(num(state.inputs.qt_rr)), hrTyped = num(state.inputs.qt_hr);
+  // RR wins when both are given; otherwise RR is derived from HR.
+  const rrMs = rrTyped != null && rrTyped > 0 ? rrTyped : (hrTyped != null && hrTyped > 0 ? 60000 / hrTyped : null);
+  const qhr = rrMs ? 60000 / rrMs : null;
+  const convEl = $("#qt-conv");
+  if (convEl) {
+    const parts = [];
+    if (qt != null) parts.push("QT " + fmt(qt, 0));
+    if (rrMs) parts.push("RR " + fmt(rrMs, 0) + " (HR " + fmt(qhr, 0) + ")");
+    convEl.textContent = parts.length ? parts.join(" · ") : "—";
+  }
+  const qtOdd = qt != null && (qt < 150 || qt > 800);
+  const rrOdd = rrTyped != null && rrTyped > 0 && (rrTyped < 250 || rrTyped > 2500);
+  if (qtOdd || rrOdd) {
+    $("#qt-baz").textContent = "—"; $("#qt-fri").textContent = "—"; $("#qt-fra").textContent = "—";
+    const qv = $("#qt-verdict"); qv.classList.remove("ok","warn","bad"); qv.classList.add("warn");
+    qv.innerHTML = `<b>Check the unit.</b> ${qtOdd ? `QT ${fmt(qt,0)} ms` : `RR ${fmt(rrTyped,0)} ms`} is outside the plausible range — values are being read as <b>${qtSq ? "small squares" : "ms"}</b>.`;
+  } else
   if (qt != null && qhr != null && qhr > 0) {
-    const rr = 60 / qhr; // in seconds
+    const rr = rrMs / 1000; // in seconds
     const baz = qt / Math.sqrt(rr);
     const fri = qt / Math.cbrt(rr);
     const fra = qt + 154 * (1 - rr);
@@ -6829,7 +6872,7 @@ const ALL_INPUT_IDS = ["hd-sbp","hd-dbp","hd-hr","cpp-icp","cpp-map",
    "eh-lvot","eh-vti","eh-hr","eh-map","eh-cvp","eh-vti2","eh-test",
    "fl-na","fl-tgt","fl-fluid",
    "ne-norepi","ne-epi","ne-phenyl","ne-dop","ne-vaso",
-   "qt-qt","qt-hr",
+   "qt-qt","qt-rr","qt-hr",
    "v-pao2","v-spo2","v-fio2","v-pplat","v-peep","v-tv",
    "rox-spo2","rox-fio2","rox-rr",
    "ab-ph","ab-co2","ab-hco3","ab-na","ab-cl","ab-alb","ab-pao2","ab-fio2",
@@ -6949,6 +6992,31 @@ function renderAwarenessBanner() {
   };
 }
 
+/* QTc: unit toggle for QT and RR (ms <-> small squares at 25 mm/s, 40 ms each).
+   Switching converts what is already typed, so the intervals keep their meaning. */
+function bindQtUnits() {
+  const box = document.getElementById("qtUnitChips");
+  if (!box) return;
+  box.addEventListener("click", e => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    const want = b.dataset.qtu === "sq" ? "sq" : "ms";
+    const cur = state.inputs.qt_unit === "sq" ? "sq" : "ms";
+    if (want === cur) return;
+    for (const key of ["qt_qt", "qt_rr"]) {
+      const v = parseFloat(state.inputs[key]);
+      if (isNaN(v)) continue;
+      const out = want === "sq" ? Math.round((v / 40) * 10) / 10 : Math.round(v * 40);
+      state.inputs[key] = String(out);
+      const el = document.getElementById(key.replace("_", "-"));
+      if (el) el.value = String(out);
+    }
+    state.inputs.qt_unit = want;
+    saveState();
+    runAll();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   try {
     loadState();
@@ -6978,6 +7046,7 @@ document.addEventListener("DOMContentLoaded", () => {
     bindTabs();
     renderAwarenessBanner();
     bindThrombolysis();
+    bindQtUnits();
     bindCrrtAbx();
     bindNursingCorner();
     bindInfusionControls();
